@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <TabTakSrc Condition="'$(TabTakSrc)' == ''">../../../src</TabTakSrc>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="TABTEST"><HintPath>../../src/bin/Release/net48/TABTEST.exe</HintPath></Reference>
+    <Compile Include="$(TabTakSrc)/Geo.cs;$(TabTakSrc)/Cot.cs;$(TabTakSrc)/Network.cs;$(TabTakSrc)/Emergency.cs;$(TabTakSrc)/Medevac.cs;$(TabTakSrc)/Outbound.cs;$(TabTakSrc)/NineLine.cs;$(TabTakSrc)/Magnetic.cs;$(TabTakSrc)/Geoid.cs;$(TabTakSrc)/Settings.cs;$(TabTakSrc)/BugReport.cs;$(TabTakSrc)/AppLog.cs" />
+    <!-- NineLine.cs (TABTAK 0.9.15+) needs Geoid, Magnetic and Settings plus their data files, the same list as TABTAK's own tests. -->
+    <EmbeddedResource Include="$(TabTakSrc)/Resources/geoid.bin" LogicalName="ArmaTakMap.geoid.bin" />
+    <EmbeddedResource Include="$(TabTakSrc)/Resources/wmm/WMM*.COF" LogicalName="ArmaTakMap.wmm.%(Filename)%(Extension)" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

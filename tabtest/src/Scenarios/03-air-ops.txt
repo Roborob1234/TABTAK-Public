@@ -1,0 +1,41 @@
+## Fast movers: helicopters, a jet, UAVs and a convoy. Checks headings, speeds and
+## smooth tracking at higher update rates (try 4 updates per second). The fixed-wing
+## aircraft lase targets: their laser spots arrive as SPIs (b-m-p-s-p-i), as ArmaTAK sends them.
+
+name     Air ops
+origin   32.4917 36.7111
+length   240
+stale    20
+rate     2
+
+self  TABTEST-ME     "Alpha 1-1"            a-f-G-U-C-I  @0,0
+unit  TABTEST-H1     "Hawk 1 (MH-9)"    a-f-A-M-H     speed=50  hae=1500 radius=2500 orbit @0,0
+unit  TABTEST-H2     "Hawk 2 (AH-9)"    a-f-A-M-H-A   speed=55  hae=1450 route @-4000,-3000 @3000,2500 @4000,-2000 mode=loop
+unit  TABTEST-J1     "Viper 1 (A-164)"  a-f-A-M-F     speed=180 hae=3000 radius=6000 orbit @0,0
+unit  TABTEST-UAV1   "Darter 1"         a-f-A-M-F-Q   speed=18  hae=1700 radius=500  orbit @1500,800
+unit  TABTEST-UAV2   "Greyhawk 1"       a-f-A-M-F-Q   speed=40  hae=2800 radius=3000 orbit @2000,-1000
+unit  TABTEST-HX     "Enemy helo"       a-h-A-M-H     speed=60  hae=1400 route @6000,4000 @-5000,-4000 from=60 until=200
+unit  TABTEST-C1     "Convoy 1"         a-f-G-E-V-A-A speed=12  route @-3000,-500 @-1000,-200 @1000,300 @3000,600 mode=pingpong
+unit  TABTEST-C2     "Convoy 2"         a-f-G-E-V-A-A speed=12  route @-3050,-520 @-1050,-220 @950,280 @2950,580 mode=pingpong
+
+# Laser spots (SPIs): "at T laser <aircraft uid> <position | target uid | off>".
+# Like ArmaTAK: uid <aircraft>.SPI1, callsign "<aircraft>.DP1", sent with each update while on,
+# no delete when switched off: the SPI goes stale 7 s later.
+at 10   marker   TABTEST-AAA  "Enemy ZU-23"  a-h-G-E-W  @1800,2200
+at 10   marker   TABTEST-T72  "Enemy T-72"   a-h-G-E-V-A-T  @-1500,2600
+at 20   log      "Viper 1 lases the ZU-23"
+at 20   laser    TABTEST-J1   TABTEST-AAA
+at 45   log      "ZU-23 destroyed: Viper 1 laser off, SPI goes stale"
+at 45   laser    TABTEST-J1   off
+at 50   delete   TABTEST-AAA
+at 30   log      "Greyhawk 1 lases a fixed point"
+at 30   laser    TABTEST-UAV2 @2600,-1400
+at 60   log      "Enemy helicopter appears from the north-east"
+at 70   log      "Viper 1 tracks the enemy helicopter with its laser (moving SPI)"
+at 70   laser    TABTEST-J1   TABTEST-HX
+at 90   log      "Greyhawk 1 switches to the T-72"
+at 90   laser    TABTEST-UAV2 TABTEST-T72
+at 130  laser    TABTEST-J1   off
+at 150  laser    TABTEST-UAV2 off
+at 160  delete   TABTEST-T72
+at 200  log      "Enemy helicopter stops reporting: it should fade, then go stale"

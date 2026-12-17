@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>TABTAK</AssemblyName>
+    <RootNamespace>ArmaTakMap</RootNamespace>
+    <Version>0.9.37</Version>
+    <!-- Shown in Explorer > Properties > Details: file version 0.8.9.0, product version 0.8.9. -->
+    <FileVersion>$(Version).0</FileVersion>
+    <AssemblyVersion>$(Version).0</AssemblyVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>TABTAK</Product>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Nullable>disable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- App icon (Explorer, taskbar, Rabbit Field Tablet desktop). Source: tools/icon, rebuild with tools/icon/build.sh. -->
+    <ApplicationIcon>Resources/tabtak.ico</ApplicationIcon>
+    <!-- Public build (licence audit 2026-12-16): dotnet build -p:PublicRelease=true, or tools/public-build.sh.
+         Leaves out the DCS client certificate, the built-in TAK account, the built-in map sources (DCS layers and
+         Arma satellite imagery) and the Salkhad DTED. The default (tester) build is unchanged. -->
+    <!-- The tester add-on (private repo) drops those files into this tree; without them the build is public. -->
+    <PublicRelease Condition="'$(PublicRelease)' == '' and !Exists('Resources/tabtak-tak.p12')">true</PublicRelease>
+    <PublicRelease Condition="'$(PublicRelease)' == ''">false</PublicRelease>
+    <DefineConstants Condition="'$(PublicRelease)' == 'true'">$(DefineConstants);PUBLIC_RELEASE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/tabtak.ico" LogicalName="ArmaTakMap.tabtak.ico" />
+    <EmbeddedResource Include="Resources/symbols.bin" LogicalName="ArmaTakMap.symbols.bin" />
+    <EmbeddedResource Include="Resources/geoid.bin" LogicalName="ArmaTakMap.geoid.bin" />
+    <EmbeddedResource Include="Resources/world.bin" LogicalName="ArmaTakMap.world.bin" />
+    <!-- Arma map marker icons (ArmaTAK Markers iconset, CC0), made by ArmaTAK tools/markers/emit.py (v0.9.12). -->
+    <EmbeddedResource Include="Resources/armaicons.bin" LogicalName="ArmaTakMap.armaicons.bin" />
+    <!-- v0.9.22: NOAA World Magnetic Model coefficients 1985-2025, the same files DCS World uses (Data\MagVar\COF). -->
+    <EmbeddedResource Include="Resources/wmm/WMM*.COF" LogicalName="ArmaTakMap.wmm.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- Tester-only content, left out of a public build (see PublicRelease above). -->
+  <ItemGroup Condition="'$(PublicRelease)' != 'true'">
+    <!-- Salkhad DTED level 2 (v0.8.8): derived from the Salkhad terrain. -->
+    <EmbeddedResource Include="Resources/salkhad-n32.dt2.gz" Condition="Exists('Resources/salkhad-n32.dt2.gz')" LogicalName="ArmaTakMap.salkhad-n32.dt2.gz" />
+    <!-- Client certificate for the DCS-derived maps on tiles.clearedhot.ca:8448 (v0.9.10). -->
+    <EmbeddedResource Include="Resources/tabtak-client.p12" Condition="Exists('Resources/tabtak-client.p12')" LogicalName="ArmaTakMap.tabtak-client.p12" />
+    <!-- Built-in BLUFOR TAK Server account (v0.9.20): planning without joining Arma. Make with tools/tak/make-builtin.sh. -->
+    <EmbeddedResource Include="Resources/tabtak-tak.p12" LogicalName="ArmaTakMap.tabtak-tak.p12" />
+    <EmbeddedResource Include="Resources/tabtak-tak.txt" LogicalName="ArmaTakMap.tabtak-tak.txt" />
+    <EmbeddedResource Include="Resources/tabtak-tak-ca.cer" LogicalName="ArmaTakMap.tabtak-tak-ca.cer" />
+    <!-- v0.9.21: the repo's map sources (Salkhad Sat/Topo + the four DCS layers), written to UserDir\mapsources at every start. -->
+    <EmbeddedResource Include="../mapsources/*.xml" LogicalName="ArmaTakMap.mapsources.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Security" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,14 @@
+bin/
+obj/
+tests/data/*.mbtiles
+out/
+*.user
+.vs/
+public-build/
+# Tester add-on (private repo): laid over this tree by the add-on's build script, never committed here.
+src/Resources/tabtak-client.p12
+src/Resources/tabtak-tak.p12
+src/Resources/tabtak-tak.txt
+src/Resources/tabtak-tak-ca.cer
+src/Resources/salkhad-n32.dt2.gz
+mapsources/*.xml

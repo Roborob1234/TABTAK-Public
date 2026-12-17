@@ -1,0 +1,20 @@
+## Checks what TABTAK does when reports stop: a unit that goes quiet (drawn faded after
+## 60 s, removed at stale), own position dropping out ("NO GPS" after 10 s) and coming back,
+## and a marker with a 45 s stale: TABTAK 0.9.23+ keeps it (marks never go stale, only users and units).
+
+name     Stale and dropouts
+origin   32.4917 36.7111
+length   200
+stale    90
+refresh  0          # don't re-send, so the stale time is what removes things
+clear    no
+
+self  TABTEST-ME    "Alpha 1-1"      a-f-G-U-C-I  speed=1.5 route @0,0 @300,0  active=0-40;70-200
+unit  TABTEST-Q1    "Quiet 1"    a-f-G-U-C-I  speed=1.5 route @0,100 @300,100  until=20
+unit  TABTEST-A1    "Always on"  a-f-G-U-C-I  speed=1.5 route @0,-100 @300,-100
+
+at 0    log     "Own position stops at 40 s (expect NO GPS from 50 s), returns at 70 s"
+at 0    marker  TABTEST-SHORT  "Stale 45 s, stays"  b-m-p-s-m  @200,250  stale=45 color=orange
+at 20   log     "Quiet 1 stops reporting: faded from about 80 s, gone at 110 s (stale 90 s)"
+at 40   log     "Own position stops now"
+at 70   log     "Own position is back"

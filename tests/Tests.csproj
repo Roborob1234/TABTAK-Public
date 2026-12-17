@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="ReleaseCheck/**" />
+    <Compile Include="../src/Geo.cs" />
+    <Compile Include="../src/MgrsGrid.cs" />
+    <Compile Include="../src/Cot.cs" />
+    <Compile Include="../src/GeoRaster.cs" />
+    <Compile Include="../src/Network.cs" />
+    <Compile Include="../src/Emergency.cs" />
+    <Compile Include="../src/Medevac.cs" />
+    <Compile Include="../src/Video.cs" />
+    <Compile Include="../src/DataPackage.cs" />
+    <Compile Include="../src/Outbound.cs" />
+    <Compile Include="../src/TakServer.cs" />
+    <Compile Include="../src/Settings.cs" />
+    <Compile Include="../src/BugReport.cs" />
+    <Compile Include="../src/UpdateCheck.cs" />
+    <Compile Include="../src/AppLog.cs" />
+    <Compile Include="../src/Geoid.cs" />
+    <Compile Include="../src/Magnetic.cs" />
+    <Compile Include="../src/NineLine.cs" />
+    <EmbeddedResource Include="../src/Resources/geoid.bin" LogicalName="ArmaTakMap.geoid.bin" />
+    <EmbeddedResource Include="../src/Resources/wmm/WMM*.COF" LogicalName="ArmaTakMap.wmm.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

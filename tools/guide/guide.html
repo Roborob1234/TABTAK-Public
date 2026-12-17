@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TABTAK {{VERSION}} button guide</title>
+<style>
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.45 "DejaVu Sans", Arial, sans-serif; color: #1b1f24; margin: 0; }
+h1 { font-size: 24pt; margin: 0 0 4pt; }
+h2 { font-size: 15pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 2px solid #2e8b3e; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 10pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+.sub { color: #555; font-size: 11pt; margin-bottom: 14pt; }
+.fig { position: relative; margin: 6pt 0 8pt; break-inside: avoid; }
+.fig img { width: 100%; display: block; border: 1px solid #999; border-radius: 3px; }
+.fig .m { position: absolute; transform: translate(-50%, -50%); width: 18pt; height: 18pt; border-radius: 50%;
+  background: #ffd400; color: #000; font: bold 9.5pt/18pt Arial, sans-serif; text-align: center; border: 1.5px solid #000; }
+.cap { font-size: 9pt; color: #555; margin-top: 2pt; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; break-inside: auto; }
+td, th { font-size: 9.4pt; line-height: 1.35; border-bottom: 1px solid #ddd; padding: 2pt 5pt; vertical-align: top; text-align: left; }
+th { background: #eef3ee; font-size: 9.5pt; }
+tr { break-inside: avoid; }
+td.n { width: 22pt; font-weight: bold; text-align: center; }
+td.b { width: 120pt; font-weight: bold; }
+.two { display: flex; gap: 12pt; align-items: flex-start; break-inside: avoid; margin-bottom: 6pt; }
+.two .fig { flex: 0 0 36%; margin-top: 0; }
+.two > div:last-child { flex: 1; }
+.note { background: #fff7d6; border-left: 4px solid #e0b000; padding: 5pt 8pt; margin: 6pt 0; font-size: 9.8pt; break-inside: avoid; }
+.page { break-before: page; }
+code { font: 9.5pt "DejaVu Sans Mono", monospace; background: #f1f1f1; padding: 0 2pt; }
+</style></head><body>
+
+<h1><img src="{{ICON}}" style="height:40pt;vertical-align:middle;margin-right:8pt">TABTAK {{VERSION}}</h1>
+<div class="sub">Button guide for the CoT map that runs inside Rabbit Field Tablet. {{DATE}}</div>
+
+<p>TABTAK (formerly ArmaTAK Map) listens for the Cursor-on-Target (CoT) messages that ArmaTAK sends from Arma 3 and draws them on a map: your own position, your team, map markers, drawings and routes. You supply the basemap (online tiles, a georeferenced image or a tile folder) and an elevation file.</p>
+
+<h2>Getting connected</h2>
+<p><b>1.</b> Start the EXE once outside the game, open <b>Field Tablet</b> from the menu so the tablet lists the app as "TABTAK". <b>2.</b> In Arma, open ArmaTAK's <i>Connect to EUD</i> dialog and send to <code>127.0.0.1</code> with the GNSS port <b>4349</b> and the CoT port <b>4242</b> (the defaults). <b>3.</b> Open TABTAK on the tablet. Your position box turns from <i>NO GPS</i> to live within a second or two, and contacts appear.</p>
+<div class="note">If the Network page says <i>port in use</i>, another program (for example WinTAK, or a second copy of this app) is already listening on that port. Close it or pick other ports in Settings, and use the same ports in ArmaTAK.</div>
+
+<h2 class="page">The main screen</h2>
+<div class="fig"><img src="{{SHOTS}}/main.png">
+  <span class="m" style="left:6.2%;top:3.2%">1</span>
+  <span class="m" style="left:6.3%;top:12.5%">2</span>
+  <span class="m" style="left:6.3%;top:23.5%">3</span>
+  <span class="m" style="left:10.5%;top:40%">4</span>
+  <span class="m" style="left:19.6%;top:95%">5</span>
+  <span class="m" style="left:9.2%;top:98%">6</span>
+  <span class="m" style="left:81.6%;top:94.6%">7</span>
+  <span class="m" style="left:57.3%;top:4.2%">8</span>
+  <span class="m" style="left:97.5%;top:9.5%">9</span>
+  <span class="m" style="left:40%;top:52%">10</span>
+</div>
+<table>
+<tr><th>#</th><th>Control</th><th>What it does</th></tr>
+<tr><td class="n">1</td><td class="b">North arrow</td><td>Shows north. The map is always north-up, so this is a reference only.</td></tr>
+<tr><td class="n">2</td><td class="b">Locate / follow</td><td>Centres the map on your own position and keeps following you as you move. TABTAK always starts locked to you: it centres on your first position and follows it. The button lights up while following. Tap again, pan, or use Show all to stop following. Keyboard: <code>F7</code> centres once.</td></tr>
+<tr><td class="n">3</td><td class="b">Zoom + / −</td><td>Zoom in and out one level. The mouse wheel, <code>+</code>/<code>−</code> and <code>PgUp</code>/<code>PgDn</code> also zoom, and double-click zooms in on that point.</td></tr>
+<tr><td class="n">4</td><td class="b">Pan buttons</td><td>Move the map a third of a screen in that direction. They are there because the tablet does not always pass mouse drags through to the app while Arma has focus. Dragging and the arrow keys also pan. Hide them with the <b>Pan buttons</b> tool.</td></tr>
+<tr><td class="n">5</td><td class="b">Position readout</td><td>MGRS grid of the point under the cursor (or the map centre), with the ground height in feet above mean sea level (ft MSL) from your elevation file. Tap it to open <b>Go to</b> and type a grid.</td></tr>
+<tr><td class="n">6</td><td class="b">Scale bar</td><td>Ground distance for the bar's length at the current zoom.</td></tr>
+<tr><td class="n">7</td><td class="b">Own position box</td><td>Your callsign, MGRS, altitude in ft MSL, ground elevation in feet, course and speed from the GNSS feed. It shows <i>NO GPS</i> when nothing has arrived for 10 seconds.</td></tr>
+<tr><td class="n">8</td><td class="b">Top bar tools</td><td>Your pinned tools (see the next page). A green-filled icon means that tool or its panel is on.</td></tr>
+<tr><td class="n">9</td><td class="b">≡ Menu</td><td>Opens the side menu with every tool, including the ones not pinned to the top bar.</td></tr>
+<tr><td class="n">10</td><td class="b">The map</td><td>Tap a contact, marker or drawing to open its details. Tap empty map or press <code>Esc</code> to clear the selection.</td></tr>
+</table>
+<p>Contacts are drawn with MIL-STD-2525C symbols, the same family ATAK uses: a blue rectangle for friendly, a red diamond for hostile, a green square for neutral and a yellow quatrefoil for unknown, with the unit or vehicle icon inside (infantry cross, armour, helicopter, aircraft, UAV and so on). Air contacts get the dome-shaped frame, equipment the round one. Heights everywhere are in feet above mean sea level (ft MSL); distances stay in metres and kilometres.</p>
+
+<h2>Tools</h2>
+<p>Every tool lives in the ≡ menu. Up to as many as fit can also be pinned to the top bar. The default top bar is Maps, Contacts, Chat, Drop marker, Shapes, Range &amp; bearing, MGRS grid, Labels, Trails, Show all, Network and the red Emergency button (last, next to ≡).</p>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/menu-crop.png"></div>
+<div><table>
+<tr><th>Tool</th><th>What it does</th></tr>
+<tr><td class="b">Maps</td><td>Opens the basemap and elevation panel. This is where imagery is imported.</td></tr>
+<tr><td class="b">Contacts</td><td>Opens the list of the people you can message.</td></tr>
+<h2 class="page">Pilot video (TGP)</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/video-details-crop.png"></div>
+<div><p>A pilot's targeting pod (TGP) or pilot camera stream can ride on their aircraft's icon, the same way ATAK and WinTAK attach a video feed to an item. ArmaTAK adds it while the pilot sits in a pilot or gunner seat of an aircraft with a pod or pilot camera, using the pilot's <b>My TGP video URL</b>, the aircraft's Eden <b>Video URL</b>, or the server's <b>TGP video URL template</b> (ArmaTAK settings &gt; TGP video).</p>
+<p>Tap the aircraft: its page starts with <b>▶ Watch video</b>, then the stream address and <b>Copy video address</b>. Right-click or long-press the aircraft for <b>▶ Watch video</b> too. TABTAK has no video window yet, so Watch video opens the stream in <b>VLC</b> if it is installed, else <b>ffplay.exe</b> (beside TABTAK.exe or on the PATH), else Windows' own player for the address. Set <code>VideoPlayer=</code> in settings.ini to pick another player. Only network stream addresses (rtsp, rtmp, srt, udp, rtp, http/https) are ever opened.</p>
+<p>When you fly with a stream and TABTAK is linked to a TAK Server, your own position report carries it too, so ATAK and WinTAK users can open it from your icon.</p></div></div>
+
+<!--chat:start--><tr><td class="b">Chat</td><td>Opens chat. A red number on the icon counts unread messages.</td></tr><!--chat:end-->
+<tr><td class="b">Drop marker</td><td>Next tap on the map places a marker, which also appears on the Arma map.</td></tr>
+<tr><td class="b">Shapes</td><td>Draws a circle, rectangle, ellipse, polyline or free drawing with taps, and sends it to the Arma map. Starts with the last shape you drew. See <i>Shapes</i>.</td></tr>
+<tr><td class="b">9-line</td><td>Builds a CAS 9-line on the map and sends it the way ATAK-MIL does, so ArmaTAK fills your BCE 9-line page and ATAK-MIL users can open it. See <i>CAS 9-line</i>.</td></tr>
+<tr><td class="b">Range &amp; bearing</td><td>While on, draws a thin amber line from your own position to the cursor (or the tablet pointer), with bearing and range, e.g. "R&amp;B 090°T  1.00 km" (degrees true, or magnetic like "085°M" when Settings &gt; Bearings is set to magnetic), shown bottom left above the grid readout (or beside the cursor: Settings &gt; Range &amp; bearing readout). On or off is remembered between sessions.</td></tr>
+<tr><td class="b">MGRS grid</td><td>Turns MGRS grid lines on or off: every 100 km, 10 km, 1 km or 100 m as you zoom, labelled at the edges. See <i>MGRS grid and Go to</i>. On or off is remembered.</td></tr>
+<tr><td class="b">Go to</td><td>Type a grid, a lat/lon, a callsign or a marker name; the map goes there. See <i>MGRS grid and Go to</i>.</td></tr>
+<tr><td class="b">Labels</td><td>Turns callsign and marker names on or off. Labels that would overlap are moved or hidden, so your own label always wins.</td></tr>
+<tr><td class="b">Trails</td><td>Turns the breadcrumb trail behind moving contacts on or off.</td></tr>
+<tr><td class="b">Layer filter</td><td>Shows or hides kinds of map content: sides, players, AI, markers, drawings, Arma map markers, other mods' markers, SPIs, trails, labels and plugin layers. The tile is green while anything is hidden. See <i>Layer filter</i>.</td></tr>
+<tr><td class="b">Data packages</td><td>Opens the data package panel.</td></tr>
+<tr><td class="b">Elevation</td><td>Opens a file picker for an elevation file (GeoTIFF or ESRI ASCII grid).</td></tr>
+<tr><td class="b">Show all</td><td>Zooms out to fit every contact and drawing, and stops following you.</td></tr>
+<tr><td class="b">Network</td><td>Opens the feed status panel.</td></tr>
+<tr><td class="b">Settings</td><td>Opens ports and display settings.</td></tr>
+<tr><td class="b">Emergency</td><td>Red ⚠ button. Sends a troops in contact (TIC), 911 or Ring the bell alert after a second tap, and cancels it. Flashes red while your alert is out. See <i>Emergency and TIC alerts</i>.</td></tr>
+<tr><td class="b">MEDEVAC</td><td>Builds a 9-line MEDEVAC or CASEVAC request with ZMIST casualty cards, marks the pick-up site and sends it to ATAK, WinTAK and other TABTAKs. See <i>MEDEVAC / CASEVAC requests</i>.</td></tr>
+<tr><td class="b">Report a bug</td><td>Fills out a bug report with the version, connections, log and a picture of the map, saves it and opens it on GitHub. See <i>Reporting a bug</i>.</td></tr>
+<tr><td class="b">Field Tablet</td><td>Adds TABTAK to Rabbit Field Tablet in the same form as the tablet's own Add Windows app, pointing at wherever TABTAK.exe is. It reuses TABTAK's existing tablet entry and never changes other apps' entries. Then install TABTAK from the tablet's App Library.</td></tr>
+<tr><td class="b">Clear contacts</td><td>Removes every live contact, and every mark and drawing received from others (marks never go stale, so this is how to clear them all). Your own markers and data package items stay.</td></tr>
+<tr><td class="b">Pan buttons</td><td>Shows or hides the four pan arrows.</td></tr>
+</table></div></div>
+
+<h3>Choosing top-bar tools</h3>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/edit-crop.png"></div>
+<div><p>Open the ≡ menu and tap <b>Edit top bar…</b> (or Settings → <b>Choose top-bar tools…</b>). Tiles with a green border are pinned. Tap a tile to pin or unpin it, then tap <b>Done</b>. Your choice is saved in the settings file.</p>
+<p>The <b>&lt;</b> arrow at the top left of any panel goes back to the menu, and <b>✕</b> closes the panel. Swipe up and down, or use the mouse wheel, to scroll a long panel.</p></div></div>
+
+<h2>Maps (basemap and elevation)</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/maps-start-satellite-crop.png"></div>
+<div><p>TABTAK shows the maps made for the terrain you are playing on. ArmaTAK tells it which terrain is loaded, and TABTAK puts that terrain's map up by itself and switches when the mission changes terrain. If this PC has no map for the terrain, TABTAK downloads it from the unit's map list; if there is none anywhere, only the world map is shown.</p>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td class="b">Maps for &lt;terrain&gt;</td><td>The maps made for the current terrain. Tap one to use it; the filled dot shows the current one. Tiles are cached on disk, so areas you have viewed work offline later.</td></tr>
+<tr><td class="b">Maps for other terrains…</td><td>Every Arma terrain with maps on the map server or on this PC. Tap one to download its maps and list them; tap a map to put it up. It stays until ArmaTAK reports another terrain.</td></tr>
+<tr><td class="b">Look for maps for &lt;terrain&gt;</td><td>Shown when there are none: asks the unit's map list again.</td></tr>
+<tr><td class="b">Zoom to imagery</td><td>Fits the map to the loaded imagery.</td></tr>
+<tr><td class="b">● Open on satellite imagery</td><td>On by default. Every time TABTAK starts it puts up the terrain's satellite map (named <code>&lt;terrain&gt;_Sat</code>, for example <code>Salkhad_Sat.xml</code>), whatever map was up when you closed it. When ArmaTAK changes terrain, the satellite map is also picked first. A terrain with no satellite map keeps the map it had. Off: TABTAK opens on the map you used last.</td></tr>
+<tr><td class="b">● Follow the terrain</td><td>On by default. Elevation (ground heights in ft MSL and hillshade) follows the terrain too: TABTAK loads that terrain's DTED from the elevation folder, <code>Elevation</code> beside TABTAK.exe (for example <code>C:\TABTAK\Elevation</code>), which holds one sub-folder per terrain and an <code>index.json</code>. Only one terrain is loaded at a time, so terrains that share an area (Altis and Stratis, the Chernaruses) never mix. On Salkhad, or before ArmaTAK names the terrain, the built-in Salkhad DTED is used; a terrain with no DTED in the folder has no elevation, and the panel says so.</td></tr>
+<tr><td class="b">Use built-in Salkhad DTED</td><td>Uses the Salkhad DTED level 2 built into TABTAK, whatever the terrain. Tap <b>Follow the terrain</b> to go back.</td></tr>
+<tr><td class="b">● World map behind the imagery</td><td>On by default. A built-in world map (coastlines, borders, country and town names, Natural Earth) is drawn behind your imagery, so zooming out past it never shows a black screen. Works offline.</td></tr>
+<tr><td class="b">● Outline of the imagery</td><td>Draws a light blue line around the area your imagery covers.</td></tr>
+<tr><td class="b">● MGRS grid lines</td><td>The same as the MGRS grid tool. Below it, <b>White</b>, <b>Black</b>, <b>Yellow</b> and <b>Cyan</b> set the colour of the lines and labels (white by default; black shows best on snow and desert, yellow and cyan on dark imagery).</td></tr>
+<tr><td class="b">Go to a grid…</td><td>Opens <b>Go to</b>.</td></tr>
+<tr><td class="b">Advanced settings…</td><td>At the bottom: your own imagery and every map on this PC (below).</td></tr>
+</table></div></div>
+
+<h2>Maps: advanced settings</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/maps-advanced-crop.png"></div>
+<div><table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td class="b">All maps on this PC</td><td>Every map, with the terrain it is made for. Picking one made for another terrain keeps it until the terrain changes.</td></tr>
+<tr><td class="b">● Show only the maps for the terrain ArmaTAK reports</td><td>On by default. Off lists every map on the Maps page and stops automatic switching.</td></tr>
+<tr><td class="b">+ Add online map source (XML)…</td><td>Pick an ATAK <code>customMapSource</code> XML. It is copied into the map sources folder and switched on.</td></tr>
+<tr><td class="b">Open georeferenced image… / MBTiles file… / tile folder…</td><td>Use your own imagery: GeoTIFF or PNG/JPG with a world file, an <code>.mbtiles</code> file, or a <code>z/x/y</code> tile folder. TABTAK remembers it in the list above.</td></tr>
+<tr><td class="b">Open elevation…</td><td>A height file: DTED (<code>.dt0/.dt1/.dt2</code>), GeoTIFF or <code>.asc</code>. It is used on every terrain until you tap <b>Follow the terrain</b> again.</td></tr>
+<tr><td class="b">Choose elevation folder (DTED per terrain)…</td><td>Use another folder of per-terrain DTED (sub-folders named by the terrain's worldName, e.g. <code>altis\DTED\e025\n39.dt2</code>). Turns <b>Follow the terrain</b> on.</td></tr>
+<tr><td class="b">Client certificate … DCS maps need it.</td><td>The certificate built into TABTAK (v0.9.10). The DCS-derived maps (DCS Syria, Salkhad + DCS) are served only to it. A <code>tabtak-client.p12</code> beside TABTAK.exe replaces the built-in one.</td></tr>
+<tr><td class="b">Remove basemap and elevation</td><td>Goes back to the world map only.</td></tr>
+<tr><td class="b">Show map sources folder</td><td>Opens the folder holding your XML map sources in Explorer.</td></tr>
+</table>
+<p>Name a map <code>&lt;terrain&gt;_&lt;layer&gt;</code>, for example <code>altis_Sat.xml</code> or <code>Salkhad_Topo.mbtiles</code>, and it is used automatically on that terrain. The terrain name is Arma's worldName (altis, tanoa, enoch for Livonia, chernarus_summer …).</p></div></div>
+
+<h2 class="page">MGRS grid and Go to</h2>
+<div class="fig"><img src="{{SHOTS}}/mgrs-grid.png"></div>
+<p>Grid references are what goes over the radio, so TABTAK can draw the MGRS grid over any map. Tap <b>MGRS grid</b> on the top bar (or Maps &gt; <b>MGRS grid lines</b>). The lines follow the zoom: every <b>100 km</b>, <b>10 km</b>, <b>1 km</b> or <b>100 m</b>, whichever is the finest that keeps them comfortably apart. Zoomed right out, only the grid zones (6° by 8°, such as 37S) are drawn and named.</p>
+<ul>
+<li><b>Labels:</b> eastings along the top, just under the top bar, and northings down the right edge, with the figures that change at that spacing: <b>34</b> on the 1 km line at easting 34 (634000), <b>345</b> on a 100 m line, <b>3</b> on a 10 km line. Read right, then up, as usual: the grid readout at the bottom left gives the full reference for the cursor.</li>
+<li><b>100 km squares:</b> zoomed out (100 km and 10 km lines), each square's two letters (for example <b>FS</b>) sit in its middle.</li>
+<li><b>Weights:</b> grid zone edges are thickest, then 100 km lines, then every tenth line, then the rest. Where the map crosses a UTM zone edge (every 6° of longitude, such as 36°E), each zone's lines stop at the edge, as on a paper map.</li>
+<li>Arma terrains sit at real-world positions through ArmaTAK's converters, so these grids match ATAK and WinTAK. They can differ from Arma's own in-game map grid, which is not MGRS.</li>
+</ul>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/goto-crop.png"></div>
+<div><p><b>Go to</b> (≡ menu, Maps page, or tap the grid readout at the bottom left) takes:</p>
+<table>
+<tr><th>Type</th><th>Goes to</th></tr>
+<tr><td class="b">37S FS 12345 67890</td><td>A full grid, 2 to 10 figures, with or without spaces.</td></tr>
+<tr><td class="b">FS 123 678</td><td>A grid without its zone: the square FS nearest your own position.</td></tr>
+<tr><td class="b">1234 5678</td><td>Just the figures: the 100 km square nearest your own position (or the map centre if TABTAK has no position yet).</td></tr>
+<tr><td class="b">32.4512, 36.6012</td><td>Decimal degrees; also 32.4512N 36.6012E.</td></tr>
+<tr><td class="b">32°27'04"N 36°36'04"E</td><td>Degrees, minutes (and seconds).</td></tr>
+<tr><td class="b">Alpha 1-1</td><td>A callsign or marker name on the map, any case. One match opens its details; several are listed to pick from.</td></tr>
+</table>
+<p>Press <b>Enter</b> or <b>Go</b>. The map stops following you, centres on the middle of the square the grid names and zooms so the whole square shows; the square is outlined in pink and its middle marked with a pink ring. The page shows the grid, lat/lon, elevation (ft MSL) and range and bearing from you. <b>Show it again</b> goes back there, <b>Drop a marker here</b> puts a marker on its middle (and on the Arma map), <b>Clear</b> takes the pink mark away. A grid that can't be right says why (for example <i>AJ is not a 100 km square in zone 35</i>).</p>
+<p>Inside the tablet you may need Start &gt; Use tablet keyboard to type.</p></div></div>
+
+<h2>Zoomed out past the imagery</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/world-zoomed-out.png"></div>
+<div><p>Past your imagery the world map carries on, with country and town names. The light blue box is where your imagery is. A hint at the bottom says you are zoomed out past it (or that it is off screen); tap the hint to go back to the imagery.</p></div></div>
+
+<h2>Data packages</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/packages-crop.png"></div>
+<div><p><b>+ Import data package…</b> loads an ATAK data package (<code>.zip</code>/<code>.dpk</code>), KML/KMZ overlays, or <code>.cot</code> files. You can also drag files onto the map. Map source XMLs inside a package are added to the Maps list.</p>
+<p>Imported items stay on the map until you remove them, and come back the next time the app starts. Under <b>On the map</b>, each package has <b>Show</b> (zoom to it) and <b>Remove</b>. While you are linked to a TAK Server, each package also has <b>Publish to</b> <i>mission</i>, to share a package you first opened only here.</p></div></div>
+
+<h3>Open locally, or open and publish to the mission</h3>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/import-choice-crop.png"></div>
+<div><p>Every import (the button or a file dropped on the map) first asks what to do with it:</p>
+<table>
+<tr><td class="b">Open locally</td><td>Opens it on this map only, as before. Nobody else sees it.</td></tr>
+<tr><td class="b">Open and publish to</td><td>One button per TAK Server Data Sync mission you can write to, your side's first. Opens it here, then puts every item into that mission and adds the package file to the mission's files, so everyone on the mission, and anyone who joins later, gets the whole package. A banner says when it is done.</td></tr>
+<tr><td class="b">Cancel</td><td>Opens nothing.</td></tr>
+</table>
+<p>Without a TAK Server link the publish buttons are not offered: the page says to connect first and has a <b>TAK Server…</b> button. Zeus accounts only publish into missions named for Zeus. <b>Remove</b> on the Data packages page takes a package off this map only; it stays in the mission.</p></div></div>
+
+
+<h2>Markers on the Arma map</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/marker-crop.png"></div>
+<div><p>Tap <b>Drop marker</b>, then tap the map. A green banner reminds you; tap the icon again or press <code>Esc</code> to cancel. The marker is sent to ArmaTAK, which draws it on the Arma map, and its details open here:</p>
+<table>
+<tr><td class="b">Move… / Publish</td><td>The two buttons at the top. Move…: tap the map where it should go. Publish: sends it again to ArmaTAK (the Arma map) and the TAK Server, for example after rejoining, and puts it into your side's Data Sync mission.</td></tr>
+<tr><td class="b">Name + Rename</td><td>Type a new name and tap Rename (or press Enter). The Arma marker is renamed.</td></tr>
+<tr><td class="b">Colour</td><td>Red, Yellow, Green, Blue, White or Black. Arma uses the nearest marker colour.</td></tr>
+<tr><td class="b">Type on the Arma map</td><td>Spot (a dot), Enemy, Friendly or Waypoint. Enemy and Friendly keep the unit type below.</td></tr>
+<tr><td class="b">Arma unit</td><td>Infantry, Motorised, Mechanised, Armour, Recon, Artillery, Mortar, Anti-air, Medical, Support, Helicopter or UAV, as a 2525C symbol. Arma shows the matching NATO marker in your side's or the enemy's colours.</td></tr>
+<tr><td class="b">Arma marker</td><td>Arma's own hand-drawn markers: Dot, Flag, Objective, Destroy, Ambush, Warning and more. Arma draws exactly that marker. ATAK and WinTAK show the same icon once the <i>ArmaTAK Markers</i> iconset is installed.</td></tr>
+<tr><td class="b">Delete from both maps</td><td>Removes it here and on the Arma map.</td></tr>
+</table>
+<div class="fig"><img src="{{SHOTS}}/arma-markers-crop.png"></div>
+<p><b>Arma markers on the tablet.</b> Every Arma map marker reaches TABTAK as the matching TAK symbol. NATO markers and Metis Marker symbols show as 2525C units, with echelon, HQ staff and reinforced/reduced. Check points, rally points and OPs show as 2525C graphics. Everything else (hand-drawn markers, letters, flags, respawn, locations) shows as the matching Arma icon in the marker's colour. The icons are original drawings; ATAK and WinTAK show them with the <i>ArmaTAK Markers</i> iconset from ArmaTAK.</p>
+<p>Who sees it in Arma is set in ArmaTAK: Addon Options &gt; ArmaTAK &gt; <i>TAK markers on the Arma map</i> (only me, my group, my side). Your markers are kept when you restart the app and are not removed by Clear contacts.</p></div></div>
+
+<h2>Shapes</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/shapes-crop.png"></div>
+<div><p>Tap <b>Shapes</b> on the top bar. It starts drawing the shape you used last and opens the shape list; pick another shape or colour there. A banner says what to tap next. Everything is done with taps, so it works inside the tablet.</p>
+<table>
+<tr><td class="b">Circle</td><td>Tap the centre, then the edge.</td></tr>
+<tr><td class="b">Rectangle</td><td>Tap one corner, then the opposite corner.</td></tr>
+<tr><td class="b">Ellipse</td><td>Tap the centre, the end of the long axis, then a point to set the width.</td></tr>
+<tr><td class="b">Polyline</td><td>Tap each point. Tap the last point again (or <b>Finish</b>) to end it, or tap the first point to close it into an area. <b>Undo last point</b> takes one back.</td></tr>
+<tr><td class="b">Free draw</td><td>Tap to start, move the pointer to draw, tap to stop. Dragging works too where the tablet passes drags on.</td></tr>
+<tr><td class="b">Stop drawing</td><td>Ends drawing (or tap Shapes again). <code>Esc</code> clears a shape in progress.</td></tr>
+</table></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/shape-details-crop.png"></div>
+<div><p>A finished shape goes to ArmaTAK, which draws it on the Arma map (circles and ellipses as ellipse markers, the rest as lines, in the nearest Arma colour), and its page opens: <b>Move…</b> and <b>Publish</b> at the top, then name, colour and <b>Delete from all maps</b>. Shapes are sent in ATAK's own form (circle u-d-c-c, ellipse u-d-c-e, rectangle u-d-r, lines and free drawings u-d-f) and are kept with your markers between sessions.</p></div></div>
+
+<h2>SPIs (laser spots)</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/spi-crop.png"></div>
+<div><p>When a unit, vehicle, aircraft or UAV on your team lases a target, ArmaTAK sends its sensor point of interest (SPI). TABTAK draws it with the SPI symbol, a white ring with a centre dot, and a white line back to the platform that is lasing. The SPI has no label, as ArmaTAK asks; tap it to see whose it is. It moves with the laser and disappears a few seconds after the laser goes off. If the platform isn't on your map, the SPI shows on its own.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/spi-details-crop.png"></div>
+<div><p>Tap an SPI to open its page. <b>Drop marker here</b>, at the top, puts a spot marker where the laser is pointing right now, exactly like <b>Drop marker</b>: it goes to the Arma map and opens on its own page, where you can rename, recolour, change its type, move it or delete it. The marker stays after the laser moves on.</p></div></div>
+
+<h2 class="page">CAS 9-line</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/nineline-crop.png"></div>
+<div><p>Open <b>≡ &gt; 9-line</b>, or <b>right-click a hostile</b> (or press and hold it, in the tablet) and pick <b>9-line on this…</b>, or tap a hostile, a marker or an SPI and press <b>9-line on this…</b> on its page. From a hostile the target is already set. Fill it in from the top; everything is set with taps and short fields, so it works inside the tablet.</p>
+<table>
+<tr><td class="b">Game plan</td><td><b>Type 1 / 2 / 3</b> (type of control) and <b>BOT</b> or <b>BOC</b>. <b>Munition</b> opens the munition list (by category, with a count).</td></tr>
+<tr><td class="b">1 IP / BP</td><td><b>Place IP on map</b>, then tap the IP, and name it in the field; or pick <b>Keyhole A–D</b> (A north, B east, C south, D west of the target) and give the distance, in km for rotary-wing munitions and NM for fixed wing.</td></tr>
+<tr><td class="b">2 and 3</td><td>Worked out for you: heading IP to target in degrees <b>magnetic</b> (WMM2025, the same model ArmaTAK uses) and distance.</td></tr>
+<tr><td class="b">4 / 6 Target</td><td><b>Place target on map</b> or <b>Move target on map</b>. Line 4 is the ground there in ft MSL, from the terrain's elevation data.</td></tr>
+<tr><td class="b">5</td><td>Target description, typed.</td></tr>
+<tr><td class="b">7 Mark</td><td><b>Mark</b> opens ATAK-MIL's 16 mark types. The laser code must be 1111–1788 (third and fourth digits 1–8), or blank.</td></tr>
+<tr><td class="b">8</td><td>The nearest friendly to the target, found for you: you, or a closer friendly on the map.</td></tr>
+<tr><td class="b">9 Egress</td><td><b>Place egress on map</b> or <b>Egress Keyhole A–D</b>; <b>L Pull</b> / <b>R Pull</b>; <b>Altitude block</b> with low and high in ft.</td></tr>
+<tr><td class="b">Remarks</td><td><b>Final attack heading</b> (offset from the friendly bearing, or a true heading, with cone width and reciprocal) and danger close initials.</td></tr>
+<tr><td class="b">Send 9-line</td><td>Sends the IP and egress points, then the target carrying the 9-line. If something is missing or the laser code is wrong, it says what and sends nothing.</td></tr>
+</table></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/nineline-context-crop.png"></div>
+<div><p><b>Right-click menu on hostiles.</b> Right-click a hostile contact or marker, or press and hold it for about half a second, for <b>9-line on this…</b> and <b>Details</b>. On a target that already carries a 9-line it offers <b>Show 9-line</b> (and <b>Edit 9-line…</b> for your own). Tap anywhere else or press <code>Esc</code> to close it.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/nineline-mark-crop.png"></div>
+<div class="fig"><img src="{{SHOTS}}/nineline-munition-crop.png"></div>
+</div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/nineline-details-crop.png"></div>
+<div><p>After sending, the target's page opens with the 9-line read out line by line. The run is drawn on the map: an amber line from the IP to the target and a dashed one to the egress point. <b>Edit 9-line…</b> opens it again (send the update and every map replaces the old one), <b>Send again</b> repeats it, and <b>Delete 9-line from all maps</b> removes the target, IP and egress everywhere. Your 9-lines are kept with your markers between sessions.</p>
+<p><b>Where it goes.</b> ArmaTAK reads it exactly as it reads an ATAK-MIL 9-line and fills your BCE 9-line page (AIR &gt; 9 Line): pick the attacking aircraft in BCE and press Send. Nothing is ever sent to an aircraft without you choosing it in BCE. ATAK-MIL users get a 9-line they can open; ATAK and WinTAK users see the target, IP and egress as markers. On a TAK Server it goes through the server like your other markers.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/nineline-received-crop.png"></div>
+<div><p>A 9-line someone else built (in ATAK-MIL or another TABTAK) is read out the same way on its target's page, with its threats and the target's weapons in the remarks.</p></div></div>
+
+<h2>Tactical graphics (MIL-STD-2525C)</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/graphics-crop.png"></div>
+<div><p>Drawings that carry a 2525C symbol code, such as the tactical graphics ArmaTAK sends or overlays built for ATAK, are drawn as the graphic itself rather than as plain lines: an axis of advance as an outlined arrow, block, delay, retain and screen with their own shapes, phase lines labelled at both ends (PL GOLD), and areas with their 2525C labels (NAI 3, OBJ, EA). Single-point graphics such as decision points and target reference points use their 2525C symbol. Planned graphics are dashed. Tap one to see its symbol code and labels on its page.</p></div></div>
+
+<h2>Radios: Harris</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/harris-crop.png"></div>
+<div><p><b>Menu &gt; Radios &gt; Harris</b> is a keypad-and-display panel for your ACRE radios, in the style of a radio's remote KDU. It needs ArmaTAK with the radio bridge (<b>Addon Options &gt; ArmaTAK &gt; ACRE radios on TABTAK</b>, on by default) and ACRE2. Only your own tablet sees your radios and can change them.</p>
+<p><b>Tabs</b> along the top: one per radio you carry, however many. <b>ACTIVE</b> marks the radio on ACRE's main PTT key; <b>PTT 1-3</b> mark the radios on ACRE's alternate PTT keys. Tap a tab to show that radio.</p>
+<p><b>Display</b>: radio, channel and net name, TX/RX frequency, volume bar, ear (L, C, R), on/off, active, PTT key and audio source. A red <b>TX</b> shows while you transmit.</p>
+<p><b>Keypad</b>: <b>CH+</b>/<b>CH-</b> step the channel; type a number and press <b>ENT</b> to go straight to it (<b>CLR</b> clears); <b>VOL+</b>/<b>VOL-</b> change volume by 10 %. <b>Soft keys</b>: <b>EAR L/C/R</b>, <b>PTT 1/2/3</b> (puts this radio on that key), <b>MAKE ACTIVE</b>, <b>CH LIST</b> and, on radios that have it, <b>AUDIO</b> (speaker or headset).</p>
+<p>You still talk with your ACRE keys, and switch radios on and off in Arma: ACRE has no way to do either from outside. With 5 radios, 4 can be keyed at once (PTT 1-3 and the active radio); the panel swaps them with one tap.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/harris-channels-crop.png"></div>
+<div><p><b>CH LIST</b> lists every channel of the radio by name and frequency, from its ACRE preset. Tap one to switch to it. <b>WaveRelay</b>, on the Radios page, is the MPU-5 panel (next section).</p></div></div>
+
+<h2>Radios: WaveRelay (MPU-5)</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/waverelay-crop.png"></div>
+<div><p><b>Menu &gt; Radios &gt; WaveRelay</b> drives the MPU-5 radio from Cole's <i>Iceman ATAK Enhancements</i>: 16 talkgroups (TG1-TG16) on one radio, four transmit slots, and monitoring. It needs that mod's MPU-5 radio, an MPU-5 in your kit, and ArmaTAK with Wave Relay (<b>Addon Options &gt; ArmaTAK &gt; MPU-5 Wave Relay on TABTAK</b>, on by default). Only your own tablet sees and changes your MPU-5.</p>
+<p><b>Display</b>: frequency bank, Wave Relay nodes you reach, the talkgroup on each of TX1-TX4, the talkgroup in use (<b>TX</b> and a red light while you talk) and gateway.</p>
+<p><b>TX1-TX4</b> picks the slot that <b>SET TX</b> fills. <b>TG1-TG16</b>: tap one to select it. Under each: <b>TXn</b> if it is on a slot, <b>MON L/B/R</b> and the volume if you monitor it (grey = neither). TG16 is the emergency all-call and is always heard.</p>
+<p><b>SET TXn</b> puts the selected talkgroup on that slot (<b>CLEAR TXn</b> when it is already there). <b>MONITOR</b> / <b>STOP MON</b>, <b>EAR L / BOTH / R</b> and <b>VOL − / +</b> (25 % steps) set how you hear it. <b>GATEWAY</b> switches gateway on or off.</p>
+<p><b>Bank</b>: <b>−1.0 −0.1 +0.1 +1.0</b> dial a bank, then <b>Set bank</b> changes to it; banks you used before are one tap. Each bank keeps its own slots and monitor list. Only radios on the same bank hear each other.</p>
+<p>Talk with the <b>MPU-5 TX1-TX4</b> keys in Arma (Options &gt; Controls &gt; Configure Addons &gt; ArmaTAK). The panel only shows what ArmaTAK reports, so it always matches the radio.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/waverelay-mesh-crop.png"></div>
+<div><p><b>Mesh</b> lists every Wave Relay node on your bank: players with an MPU-5, ACRE ground spikes and CTB SATCOM antennas (longer range), and aircraft overhead. <b>Hops</b> is how many relays your traffic needs, <b>Q</b> the link quality and <b>Mbps</b> the simulated throughput (it falls with each hop). Green is a good link, orange degraded, grey out of reach. <b>GW</b> marks a gateway. Tap a node to show it on the map. The list refreshes every few seconds while it is open.</p>
+<p>If Cole's own Wave Relay is loaded (it needs cTab and BCE), TABTAK drives his and his keys apply; otherwise ArmaTAK runs its fork of his Wave Relay. Players on either version hear each other. <i>Wave Relay by Cole (Iceman ATAK Enhancements), used with his permission.</i></p></div></div>
+
+<h2 class="page">Emergency and TIC alerts</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/emergency-confirm-crop.png"></div>
+<div><p>The red <b>Emergency</b> button (⚠ on the top bar, or in the ≡ menu) sends an alert that ATAK, WinTAK and other TABTAKs show as an emergency, the same as ATAK's own alert:</p>
+<table>
+<tr><th>Button</th><th>What it sends</th></tr>
+<tr><td class="b">Troops in contact (TIC)…</td><td>An <i>In Contact</i> alert (ATAK type b-a-o-opn) at your position.</td></tr>
+<tr><td class="b">911 Alert (emergency)…</td><td>ATAK's 911 alert (b-a-o-tbl).</td></tr>
+<tr><td class="b">Ring the bell…</td><td>ATAK's Ring The Bell alert (b-a-o-pan).</td></tr>
+</table>
+<p>Nothing goes out on the first tap: a second page asks <b>Send …?</b>. Tap the red <b>Send</b> button to send it, or <b>Back (send nothing)</b>. This stops an alert going out by accident.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/emergency-active-crop.png"></div>
+<div><p>While your alert is out, TABTAK sends it again every 5 seconds with your current position, the Emergency button flashes red and a red banner across the top of the map says <b>YOUR … ALERT IS OUT</b>. Tap the banner or <b>Cancel my alert</b> on the Emergency page to cancel it: TABTAK sends ATAK's cancel and every device clears it. Closing TABTAK does not cancel it, but other devices drop it about 10 seconds after the last repeat.</p>
+<p>The alert goes to the TAK Server when TABTAK is linked to one, and always to ArmaTAK, which passes it to the other players on your side (their tablets and phones) when you are not both on a TAK Server.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/emergency-alert-crop.png"></div>
+<div><p><b>Alerts from others.</b> An alert from another player, ATAK or WinTAK sounds once, shows a flashing red banner at the top of the map with who sent it and their range and bearing, and a pulsing red ring on the map at their position. Tap the banner to centre the map on them; tap <b>×</b> to hide the banner (the ring stays until the alert ends). It clears when they cancel it or stop sending it.</p>
+<p>The Emergency page lists every alert from others, with <b>Show … on the map</b> and <b>Hide banner</b>.</p></div></div>
+
+<h2 class="page">MEDEVAC / CASEVAC requests</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/medevac-crop.png"></div>
+<div><p>The <b>MEDEVAC</b> tool (≡ menu) fills in the 9-line request the same way ATAK's MEDEVAC tool does, so ATAK, WinTAK and other TABTAKs open it as a MEDEVAC request. Tap <b>MEDEVAC / CASEVAC</b> at the top to switch the kind.</p>
+<table>
+<tr><th>Line</th><th>What to enter</th></tr>
+<tr><td class="b">1 Location</td><td>The pick-up site (HLZ). It starts at your own position; tap <b>Move on map</b> and tap the site, or <b>Use my position</b>. Shown as MGRS with the ground height in ft MSL.</td></tr>
+<tr><td class="b">2 Call sign / freq</td><td>Your call sign and radio frequency.</td></tr>
+<tr><td class="b">3 Precedence</td><td>Number of patients by precedence: Urgent, Priority, Routine (tap + and −).</td></tr>
+<tr><td class="b">4 Equipment</td><td>None, Hoist, Extraction, Ventilator or Other.</td></tr>
+<tr><td class="b">5 Patients</td><td>Number of litter and ambulatory patients.</td></tr>
+<tr><td class="b">6 Security</td><td>No enemy, Possible enemy, Enemy in area, or Armed escort required.</td></tr>
+<tr><td class="b">7 Marking</td><td>Panels, Pyro, Smoke, None or Other.</td></tr>
+<tr><td class="b">8 Nationality</td><td>Counts of US/non-US military and civilians, EPW and children.</td></tr>
+<tr><td class="b">9 Terrain</td><td>None, Slope (with direction), Rough, Loose or Other.</td></tr>
+</table>
+<p>Under the 9 lines are the HLZ brief (obstacles, winds from, friendlies, enemy, remarks). Tap <b>Send MEDEVAC request</b> (or CASEVAC): TABTAK checks there is a site, a title and at least one patient, then drops a white square with a red cross at the site and sends it.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/medevac-zmist-crop.png"></div>
+<div><p><b>Add casualty (ZMIST)</b> adds a casualty card (up to 8): name, Z zap number, M mechanism of injury, I injuries, S signs and symptoms, T treatment given. Tap <b>Back to the request</b> when done, or <b>Remove casualty</b>.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/medevac-details-crop.png"></div>
+<div><p>Tap your request on the map to read it back line by line. <b>Edit request…</b> reopens the form; <b>Send updated request</b> replaces it on every device. <b>Send again</b> re-sends it unchanged, and <b>Delete request from all maps</b> removes it everywhere.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/medevac-received-crop.png"></div>
+<div><p><b>Requests from others.</b> A request from another player, ATAK or WinTAK shows a banner with the title, sender and number of patients. Tap it to centre the map on the site and open the request. ArmaTAK passes requests between players on your side when you are not on a TAK Server, and shows them on the Arma map as a casualty collection point.</p></div></div>
+
+<!--chat:start-->
+<h2>Chat</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/conversation-crop.png"></div>
+<div>{{CHAT}}
+<p>The Chat page lists <b>All Chat Rooms</b> and each conversation, with unread counts, and a button for every player on your team to start a private chat. Contact details also have a <b>Message …</b> button. A new message shows as a banner on the map; tap it to open the conversation.</p>
+<p>In a conversation, tap the box and type, then tap <b>Send</b> or press Enter. The quick buttons (Roger, Wilco, Say again, Standing by, On my way, Contact) send at once, which helps when the tablet keyboard is awkward. Inside the tablet you may need <b>Start → Use tablet keyboard</b> to type. Only the messages scroll: the box, Send and the quick buttons stay at the bottom. Scroll with the wheel, by dragging, or with the round ▲ ▼ buttons, and tap <b>Latest ↓</b> to jump back to the newest message.</p></div></div>
+<!--chat:end-->
+<h2>Contacts</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/contacts-crop.png"></div>
+<div><p>Lists the other TAK devices you can message: players' tablets (their ArmaTAK needs player chat on), and ATAK and WinTAK on the network, with their type, distance from you and the age of the last update. AI units, hostiles, markers and drawings stay on the map but are not listed. Tap a row to open its details, where <b>Message</b> starts a chat.</p>
+<p>Users and units that stop updating are removed when their CoT stale time passes. Marks (markers, shapes, routes, graphics, 9-lines) never go stale: they stay until someone deletes them. To take a leftover mark off your own map, open it and tap <b>Remove from this map</b>.</p></div></div>
+
+<h2>Details</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/details-crop.png"></div>
+<div><p>Opens when you tap something on the map or in Contacts. It shows the name, CoT type, MGRS, lat/lon, altitude and ground elevation (both in ft MSL), course and speed, the range and bearing from you, the team and any remarks.</p>
+<p><b>Centre on map</b> pans to it. The selected item is ringed on the map.</p></div></div>
+
+<h2>Marks never go stale</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/mark-remove-crop.png"></div>
+<div><p>Only users and units go stale: an ArmaTAK unit, an ATAK or WinTAK user, or a UAV disappears when its sender stops updating, and a laser spot when the laser stops. Marks stay until someone deletes them: markers, hostiles, shapes, routes, tactical graphics, 9-lines and Arma map markers, whoever made them and even after they leave.</p>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td class="b">Remove from this map</td><td>On a mark someone else made: takes it off your map only. Nothing is sent. If its owner sends it again (ArmaTAK refreshes Arma map markers every two minutes) it comes back.</td></tr>
+</table>
+<p>Clear contacts in the menu removes every received mark at once. Marks you send carry a stale time a year ahead, so ATAK and WinTAK keep them too.</p></div></div>
+
+<h2>Layer filter</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/layer-filter-crop.png"></div>
+<div><p>In a full session the map fills up fast: players, AI, hostiles, markers that never go stale, Arma map markers, drawings, Data Sync items, other mods' markers and plugin layers. ≡ menu &gt; <b>Layer filter</b> takes whole kinds of them off the map. Untick a switch and it is gone at once; tick it to bring it back. The number after each switch is how many items it covers right now.</p>
+<table>
+<tr><th>Switch</th><th>What it covers</th></tr>
+<tr><td class="b">Friendly, Hostile, Neutral, Unknown</td><td>Everything on that side: units, markers and symbols (from the CoT type, or the 2525C symbol of a graphic). Untick Hostile and hostile units and hostile markers both go.</td></tr>
+<tr><td class="b">Players</td><td>People on ATAK, WinTAK or a tablet (anything you could message).</td></tr>
+<tr><td class="b">AI units and vehicles</td><td>Live ArmaTAK units and other moving tracks (UAVs) that aren't players.</td></tr>
+<tr><td class="b">My markers and drawings</td><td>What you placed: markers, shapes, 9-lines.</td></tr>
+<tr><td class="b">Others' markers and 9-lines</td><td>Point markers other people placed (spot markers, hostile marks, 9-line points, data package points).</td></tr>
+<tr><td class="b">Others' drawings and tactical graphics</td><td>Shapes, routes and 2525C graphics from others.</td></tr>
+<tr><td class="b">Arma map markers</td><td>Markers placed on the Arma map and sent by ArmaTAK.</td></tr>
+<tr><td class="b">Other mods' markers</td><td>Markers other mods send through ArmaTAK's marker API, with one switch under it for each mod (e.g. <i>myew</i>).</td></tr>
+<tr><td class="b">SPIs</td><td>Laser spots and their lines.</td></tr>
+<tr><td class="b">Trails, Labels</td><td>The same as the Trails and Labels tools.</td></tr>
+<tr><td class="b">Plugin layers</td><td>One switch for each map layer a running plugin draws (e.g. <i>Range rings</i>).</td></tr>
+<tr><td class="b">Show everything</td><td>Turns every switch back on.</td></tr>
+</table>
+<p>Something is drawn only when both its side and its kind are on. You are always shown, and so is whatever you select (from Contacts or a details page). Hidden items can't be tapped and Show all leaves them out. While anything is hidden, an orange pill under the zoom buttons says how many items are hidden, e.g. <b>12 hidden</b>: tap it to open the filter. Hiding only changes your own map; nothing is deleted or sent. The choice is saved at once (<code>HiddenLayers=</code> in the settings file) and is back the next time TABTAK starts.</p></div></div>
+
+<h2>Network</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/network-crop.png"></div>
+<div><p>Shows each port the app is listening on, how many packets have arrived and how long ago the last one came, the number of items on the map, and the current basemap.</p>
+<p>The <b>Window … map … (panel …) scale</b> line gives the app's window size, the map's size and the display scale. If the map ever does not fill the window, send this line with a screenshot.</p>
+<p><b>Change ports…</b> opens Settings.</p></div></div>
+
+<h2>TAK Server</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/takserver-crop.png"></div>
+<div><p><b>Menu &gt; TAK Server</b> links TABTAK to a TAK Server. The top line says whether it is connected, with which account, and how many messages have gone each way.</p>
+<p><b>From Arma:</b> when the Arma server hands out TAK accounts, TABTAK gets the one for your side (or the Zeus account in a Zeus slot) from ArmaTAK and connects by itself. It switches when your side or slot changes, and disconnects if your slot has no account. Zeus sees every side and is seen by nobody.</p>
+<p><b>Built in (plan without Arma):</b> TABTAK carries the unit's BLUFOR account (a client certificate, no password). When it is not fed by an Arma mission, it connects with it by itself at start, so you can plan on the BLUFOR map (markers, drawings, chat, the BLUFOR Data Sync mission) without joining the Arma server. When you join a mission, the account ArmaTAK gives your slot takes over; a minute or two after you leave, TABTAK goes back to the built-in one. <b>Use it</b> switches between <i>when not in Arma</i> (default), <i>always</i> (also in a mission that hands out no account) and <i>never</i>. A <code>tabtak-tak.p12</code> (and <code>tabtak-tak.txt</code>) beside TABTAK.exe replaces the built-in account.</p>
+<p><b>By hand:</b> type the server, the streaming port (8089) and enrollment port (8446), your username and password, and press <b>Connect</b>. TABTAK enrolls for a client certificate, like ATAK's <i>Enroll for client certificate</i>, and keeps it for next time. <b>Forget</b> clears what you typed. The account from Arma wins when there is one, then the typed one, then the built-in one.</p>
+<p>While connected, your position, markers, drawings and chat go to the TAK Server, which shares them with Arma and everyone else. <b>Turn TAK Server link off</b> sends everything to ArmaTAK again.</p>
+<p><b>Mission graphics:</b> TABTAK joins your side's Data Sync mission by itself, so markers and drawings made before you joined are on your map, and the ones you make are kept for people who join later. The status lines name the missions and how many items they hold.</p></div></div>
+
+<h2>Settings</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/settings-crop.png"></div>
+<div><table>
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td class="b">Own position port</td><td>Must match ArmaTAK's Network GNSS port (default 4349).</td></tr>
+<tr><td class="b">Team and markers port</td><td>Must match ArmaTAK's CoT port (default 4242).</td></tr>
+<tr><td class="b">Extra ports</td><td>More UDP ports to listen on, separated by commas.</td></tr>
+<tr><td class="b">Also listen to TAK SA multicast</td><td>Joins 239.2.3.1:6969, the standard TAK situational awareness group.</td></tr>
+<tr><td class="b">Chat and markers go to</td><td>ArmaTAK's <i>TAK chat input port</i> (Addon Options &gt; ArmaTAK, default 17013).</td></tr>
+<tr><td class="b">Your name on chat and markers</td><td>Leave empty to use your ArmaTAK callsign.</td></tr>
+<tr><td class="b">Apply ports</td><td>Saves the ports and names and restarts the listeners.</td></tr>
+<tr><td class="b">Choose top-bar tools…</td><td>Same as Edit top bar in the menu.</td></tr>
+<tr><td class="b">Show / Hide pan buttons</td><td>Same as the Pan buttons tool.</td></tr>
+<tr><td class="b">Range &amp; bearing readout</td><td>Switches the range and bearing readout between bottom left (above the grid readout) and beside the cursor. Remembered.</td></tr>
+<tr><td class="b">Bearings</td><td>True (°T, the default) or magnetic (°M), see <i>Bearings: true or magnetic</i> below.</td></tr>
+<tr><td class="b">Icon packs</td><td>Icon packs installed in the Iconsets folder, and whether their 2525C symbols are used, see <i>Icon packs</i> below.</td></tr>
+<tr><td class="b">Plugins</td><td>Plugins installed in the Plugins folder, and which are on, see <i>Plugins</i> below.</td></tr>
+<tr><td class="b">Auto-publish markers</td><td>On (the default): every marker and shape you place also goes into your side's Data Sync mission on the TAK Server, so people who join later get it. Off: they go out live only, and one goes into the mission when you press <b>Publish</b> on its page. A mark already in the mission stays updated when you move, rename or recolour it, and deleting it takes it out.</td></tr>
+<tr><td class="b">Tablet pointer</td><td>Auto, always or off: the pointer TABTAK draws itself inside the tablet, where the tablet's own pointer is hidden behind Windows apps. Over the map it is a small black + crosshair (so is the Windows cursor); over buttons and panels it is an arrow.</td></tr>
+<tr><td class="b">Add to Field Tablet</td><td>Same as the Field Tablet tool.</td></tr>
+</table>
+<p>To change a port, tap its box and type. If typing does not reach the app inside the tablet, choose <b>Start → Use tablet keyboard</b> in the tablet first. The path at the bottom is the settings file. A <code>settings.ini</code> next to the EXE takes priority (portable mode).</p></div></div>
+
+<h2>Bearings: true or magnetic</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/bearings-crop.png"></div>
+<div><p>Settings &gt; <b>Bearings</b> chooses how TABTAK shows bearings and headings: the range &amp; bearing readout, the course in your own-position box, and Course, From me and Lased by on details pages. Arrows on the map always point along the true heading.</p>
+<table>
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td class="b">True (°T)</td><td>Degrees from true north. The default.</td></tr>
+<tr><td class="b">Magnetic (°M), like the DCS cockpits</td><td>Degrees from magnetic north: true minus the magnetic declination at that spot (east is +).</td></tr>
+<tr><td class="b">Magnetic date</td><td>Type the DCS mission date as YYYY-MM-DD and tap <b>Apply date</b>; leave it empty for today. Declination drifts every year, and DCS works it out for the mission date.</td></tr>
+</table>
+<p>TABTAK works out the declination the same way DCS World does. DCS ships the NOAA World Magnetic Model files for 1985, 1990 … 2025 (<code>DCS World\Data\MagVar\COF</code>) and uses the newest one at or before the mission date; TABTAK carries the same nine files. The page shows the declination at your position, with the model and date in use. Around Salkhad it is about 5.0° E today (WMM-2025) and 4.6° E on DCS's default date, 21 June 2016 (WMM-2015).</p>
+<p>The CAS 9-line is always magnetic, as ATAK-MIL writes it, and uses the same date. With the date empty it matches ArmaTAK exactly (both WMM-2025).</p></div></div>
+
+<h2>Icon packs</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/iconpacks-crop.png"></div>
+<div><p>Settings &gt; <b>Icon packs</b> lists the icon packs TABTAK found. An icon pack is an ATAK-format iconset: a <code>.zip</code> (or a folder) with an <code>iconset.xml</code> and PNG files. TABTAK reads them from the <b>Iconsets</b> folder beside TABTAK.exe (on most PCs <code>C:\TABTAK\Iconsets</code>; <code>IconsetFolder=</code> in settings.ini moves it).</p>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td class="b">Draw 2525C symbols from the icon pack</td><td>On (the default): units are drawn with the pack's 2525C symbols wherever the pack has one, at the same size as TABTAK's own. Anything the pack lacks keeps TABTAK's built-in symbol. Off: TABTAK's built-in symbols only.</td></tr>
+<tr><td class="b">Reload icon packs</td><td>Reads the folder again after you add or remove a pack (TABTAK also reads it at every start).</td></tr>
+<tr><td class="b">Show icon packs folder</td><td>Opens the folder in Explorer (and makes it if it isn't there).</td></tr>
+</table>
+<p>Markers sent with an ATAK iconset icon (<code>usericon iconsetpath</code>) are drawn with that icon when its pack is installed.</p>
+<p><b>The ATAK-style symbols.</b> The <b>TABTAK icon pack from ATAK-CIV</b> holds ATAK-CIV's 3,292 MIL-STD-2525C symbols, unchanged. To use it, copy <code>TABTAK-IconPack-ATAK-CIV-1.0.zip</code> into the Iconsets folder and press Reload. The pack is a separate download under the GNU GPL version 3: its licence, notice and source are inside its zip, and you may share and change it under the GPL. TABTAK itself contains no ATAK icons or code and works the same without the pack. ATAK's symbols are 32-pixel images, so they look a little softer than TABTAK's own when the map is zoomed in close.</p></div></div>
+<h2>Plugins</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/plugins-crop.png"></div>
+<div><p>Plugins are small programs, written by other people, that add to TABTAK's screen the way ATAK plugins add to ATAK: tiles in the ≡ menu, pages in the side panel, things drawn on the map, entries in the right-click menu and buttons on a marker's page. TABTAK draws everything a plugin shows, so plugins work on the Field Tablet too. A plugin is a folder in the <b>Plugins</b> folder beside TABTAK.exe (on most PCs <code>C:\TABTAK\Plugins</code>; <code>PluginFolder=</code> in settings.ini moves it). Settings &gt; <b>Plugins</b> lists them.</p>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td class="b">● / ○ a plugin</td><td>Opens that plugin's page. ● means it is on, ○ that it is off.</td></tr>
+<tr><td class="b">Reload plugins</td><td>Reads the folder again after you add, update or remove a plugin.</td></tr>
+<tr><td class="b">Open the plugins folder</td><td>Opens the folder in Explorer (and makes it if it isn't there).</td></tr>
+</table>
+<p><b>Every plugin is off until you turn it on.</b> Only install plugins from people you trust: a plugin is a program running on your PC.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/plugin-info-crop.png"></div>
+<div><p>A plugin's page shows who made it and what it asks to do: see your position, see everything on the map, read or send chat, put markers on the map, or move the map. A plugin never gets TABTAK's TAK Server login, certificates or settings, can't send as you, and can't change or delete markers it didn't make.</p>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td class="b">Turn on</td><td>Approves the plugin's files as they are now and starts it. It starts again each time TABTAK opens.</td></tr>
+<tr><td class="b">Turn on again (files changed)</td><td>Shown when any of its files changed since you turned it on (an update, or something else touching it). It stays off until you approve the new files.</td></tr>
+<tr><td class="b">Turn off</td><td>Stops it and removes everything it added.</td></tr>
+<tr><td class="b">Restart</td><td>Stops it and starts it again.</td></tr>
+<tr><td class="b">Open &lt;page&gt;</td><td>Opens the plugin's own page, the same as its tile.</td></tr>
+</table>
+<p>The bottom of the page shows the plugin's fingerprint (a code that changes if any of its files change) and its recent messages, which help its author fix problems. A unit can allow only the plugins it has checked: <code>PluginsApprovedOnly=true</code> in settings.ini, with their fingerprints listed in <code>plugins-approved.txt</code> beside TABTAK.exe.</p></div></div>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/plugin-page-crop.png"></div>
+<div><p><b>Example: Range rings.</b> The SDK's example plugin adds a <b>Range rings</b> tile. Its page sets the ring spacing and count; <b>Rings on me</b> draws the rings around you, <b>Clear</b> removes them, and <b>Share centre as marker</b> sends the centre to everyone as a marker. Right-click an empty spot for <b>Range rings here</b>, or a contact for <b>Range rings on this</b>; hostiles get the same button on their page.</p>
+<p><b>Writing plugins.</b> The free <b>TABTAK Plugin SDK</b> (MIT licence) has a C# library, a Python module, the example in both languages and its own guide. You don't need TABTAK's source.</p></div></div>
+<div class="fig"><img src="{{SHOTS}}/plugin-context-crop.png" style="max-width:60%"></div>
+<h2>Updates</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/update-crop.png"></div>
+<div><p>TABTAK checks for a newer version 5 seconds after it starts and once a day after that. When a newer one is out, an orange banner says <i>TABTAK x is out (you have y)</i>; tap it to open the <b>Updates</b> page. You can also open it from Settings &gt; About &gt; <b>Check for updates…</b>, where the line above the button says whether you have the latest version.</p>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td class="b">Open the download page</td><td>Opens the release page in your browser (shown only when a newer version is out). To update, close TABTAK, replace TABTAK.exe with the new one and start it again. Settings, markers and maps are kept.</td></tr>
+<tr><td class="b">Check now</td><td>Checks again straight away and says whether you have the latest version.</td></tr>
+<tr><td class="b">Check automatically</td><td>On (default): check at start and once a day. Off: only when you press Check now (setting <code>UpdateCheck=</code>).</td></tr>
+</table>
+<p>TABTAK only reads a small version file (<code>UpdateUrl=</code>, from the public TABTAK repository). It never downloads or installs anything, and it opens only https pages.</p></div></div>
+<h2>Reporting a bug</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/bugreport-crop.png"><img src="{{SHOTS}}/bugreport-done-crop.png"></div>
+<div><p><b>≡ menu &gt; Report a bug</b> (or Settings &gt; <b>Report a bug…</b>). Say what happened, how to make it happen again and what you expected; the short title and your name are optional. Tap a box, then type; <b>Ctrl+V</b> pastes. TABTAK adds the rest by itself.</p>
+<table>
+<tr><th>Part of the report</th><th>Where it comes from</th></tr>
+<tr><td class="b">What you typed</td><td>The five boxes.</td></tr>
+<tr><td class="b">About this PC and TABTAK</td><td>TABTAK's version, Windows, the ports and when each last received, whether you are in an Arma mission and on which terrain, the TAK Server state, the maps in use, the window size and any warning on the map.</td></tr>
+<tr><td class="b">Picture of the map</td><td>The map as you see it, without this panel (<i>Add a picture of the map</i>, on by default).</td></tr>
+<tr><td class="b">Log files</td><td>Always attached: TABTAK's log of this run and the last one (see <i>The log</i> below).</td></tr>
+<tr><td class="b">Settings</td><td>Your settings file with every password taken out (<i>Add my settings</i>, on by default).</td></tr>
+</table>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td class="b">Save report and open GitHub</td><td>Saves the report as <code>TABTAK-bug-&lt;date-time&gt;.zip</code> in <code>%LOCALAPPDATA%\TABTAK\bugreports</code>, shows it in Explorer, and opens a new issue on the TABTAK GitHub page with the title and report filled in. Sign in, drag the zip into the box and press <b>Submit new issue</b>.</td></tr>
+<tr><td class="b">Save report only</td><td>Saves the zip without opening GitHub. Send it to the mission maker another way (e.g. Discord) if you have no GitHub access.</td></tr>
+<tr><td class="b">Open GitHub again / Show the zip in Explorer / Copy report text</td><td>On the <i>Report saved</i> page: reopen the issue page, find the zip, or copy the whole report to paste anywhere.</td></tr>
+</table>
+<p>TABTAK sends nothing by itself and carries no GitHub key: the report only leaves your PC when you submit it. If TABTAK hits an error, a banner offers a report with the error added; if it closed, the next start offers it once.</p>
+<h3>The log</h3>
+<p>TABTAK writes what it does to <code>%LOCALAPPDATA%\TABTAK\logs\tabtak.log</code>: the version and Windows at start, the ports it listens on and the first packet from each sender, refused or unreadable packets, every new item on the map and every delete, what goes stale, what it sends to ArmaTAK (type, uid and name, never chat text), the TAK Server and Data Sync state, terrain and map changes, banners, message boxes and errors. The last run's log is kept as <code>tabtak.1.log</code>, and a log that passes 2 MB rolls over the same way. Passwords and keys are never written. Settings &gt; About shows where the log is and has <b>Open the log folder</b>.</p>
+<p>Reports are reviewed every week and fixes are planned from them. <code>BugReportRepo=</code> in the settings file names the GitHub repository the issue opens on.</p></div></div>
+
+<h2>What's new in {{VERSION}}</h2>
+{{CHANGES}}
+</body></html>

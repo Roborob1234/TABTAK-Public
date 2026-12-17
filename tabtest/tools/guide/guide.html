@@ -1,0 +1,151 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>TABTEST {{VERSION}} guide</title>
+<style>
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:10.5pt;color:#1c2230;line-height:1.42}
+h1{font-size:24pt;margin:0 0 2mm;color:#0f5132}
+h2{font-size:14pt;margin:7mm 0 2mm;color:#0f5132;border-bottom:1.5px solid #9bd3ae;padding-bottom:1mm;page-break-after:avoid}
+h3{font-size:11.5pt;margin:4mm 0 1mm;page-break-after:avoid}
+.sub{color:#555;margin-bottom:5mm}
+img{max-width:100%;border:1px solid #bbb;border-radius:3px;display:block;margin:2mm 0}
+figure{margin:3mm 0;page-break-inside:avoid}
+figcaption{font-size:9pt;color:#555}
+.small img{max-width:72%}
+table{border-collapse:collapse;width:100%;margin:2mm 0;page-break-inside:auto}
+tr{page-break-inside:avoid}
+td,th{border:1px solid #ccd;padding:1.2mm 2mm;vertical-align:top;text-align:left;font-size:9.5pt}
+th{background:#e8f4ec}
+code,pre{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:8.6pt}
+pre{background:#f4f6f8;border:1px solid #dde;padding:2.5mm;white-space:pre-wrap;page-break-inside:avoid}
+.note{background:#fff8e1;border-left:4px solid #f0b400;padding:2mm 3mm;margin:3mm 0}
+.pb{page-break-before:always}
+td.k{white-space:nowrap;font-weight:600}
+</style></head><body>
+<h1>TABTEST {{VERSION}}</h1>
+<div class="sub">CoT test sender for TABTAK · button guide and script reference · {{DATE}}</div>
+
+<p>TABTEST plays a looping script of Cursor-on-Target messages at TABTAK so you can test it without Arma.
+It sends what ArmaTAK 1.1.1 sends: plain CoT XML over UDP, your own position to port <b>4349</b> and the
+team, vehicles, aircraft, markers, drawings and deletes to port <b>4242</b>. All built-in scripts play around
+<b>Salkhad</b> (32.4917 N 36.7111 E), so they sit on your Salkhad basemaps.</p>
+
+<figure><img src="{{SHOTS}}/tabtak-live.png"><figcaption>TABTAK 0.8.4 drawing the built-in <i>Salkhad patrol</i> sent by TABTEST: own position, the section, Bravo 1, Hawk 1 orbiting, the Darter UAV, the AO, phase line, objective ellipse, RV and two enemy contacts. (Release check picture, no basemap loaded.)</figcaption></figure>
+
+<h2>Quick start</h2>
+<ol>
+<li>Unzip <code>TABTEST-{{VERSION}}.zip</code> anywhere and run <code>TABTEST.exe</code>. No install. Start TABTAK on the same PC.</li>
+<li>Leave <b>Target address</b> <code>127.0.0.1</code>, <b>Own position port</b> <code>4349</code> and <b>CoT port</b> <code>4242</code> (TABTAK's defaults).</li>
+<li>Pick <b>Salkhad patrol</b> and click <b>Start</b>. In TABTAK, click <i>Show all</i> (the square-in-brackets icon) to fit the map to everything.</li>
+<li><b>Stop</b> stops sending. <b>Delete all from map</b> removes everything this run put on TABTAK.</li>
+</ol>
+<div class="note">ArmaTAK sends to the same ports. Close Arma, or disconnect ArmaTAK's EUD, while TABTEST runs, or the two feeds mix.</div>
+
+<h2 class="pb">The window</h2>
+<figure><img src="{{SHOTS}}/running.png"><figcaption>Playing <i>Salkhad patrol</i>. The log shows each timed step as it happens. (Test ports in this picture; yours will show 4349 and 4242.)</figcaption></figure>
+<table>
+<tr><th>Control</th><th>What it does</th></tr>
+<tr><td class="k">Target address</td><td>Where to send. <code>127.0.0.1</code> is this PC. Type another PC's address to test TABTAK over the network (its firewall must allow UDP in).</td></tr>
+<tr><td class="k">Own position port</td><td>ArmaTAK's <i>Network GNSS Port</i>, default 4349. The script's <code>self</code> line goes here and becomes TABTAK's own position (blue dot with red ring, bottom-right box).</td></tr>
+<tr><td class="k">CoT port</td><td>ArmaTAK's <i>CoT Port</i>, default 4242: team, vehicles, aircraft, UAVs, markers, drawings, deletes and chat.</td></tr>
+<tr><td class="k">Own position as NMEA</td><td>Sends <code>self</code> as NMEA ($GPRMC + $GPGGA) instead of CoT, as ArmaTAK does when Addon Options &gt; EUD type is WinTAK. TABTAK shows it as "Me".</td></tr>
+<tr><td class="k">Listen on port 17013</td><td>Pretends to be ArmaTAK's TAK chat input. Markers you drop on TABTAK (and chat, once it is switched on) appear in the log as <code>&lt;- from TABTAK</code>. Turn it off, or it says the port is in use, when Arma with ArmaTAK is running.</td></tr>
+<tr><td class="k">Scenario</td><td>The script to play. Built-in scripts first, then <code>.txt</code> files in the <code>scenarios</code> folder beside the EXE, then files you opened. Under it: the script's description and a summary.</td></tr>
+<tr><td class="k">Open file...</td><td>Adds a script from anywhere to the list.</td></tr>
+<tr><td class="k">Edit / View</td><td>Opens the script in Notepad. Built-in scripts are inside the EXE, so they open as a read-only copy (<b>View</b>).</td></tr>
+<tr><td class="k">Save copy...</td><td>Saves the selected script to a file you can edit (default: the <code>scenarios</code> folder) and selects it.</td></tr>
+<tr><td class="k">Reload</td><td>Reads the list and the selected file again after you edit it.</td></tr>
+<tr><td class="k">Folder</td><td>Opens the <code>scenarios</code> folder in Explorer.</td></tr>
+<tr><td class="k">Loops</td><td>How many times to play the script. <b>0</b> plays until you click Stop.</td></tr>
+<tr><td class="k">Speed x</td><td>Plays the timeline faster or slower: 2 = twice as fast, 0.5 = half speed. Units move faster too.</td></tr>
+<tr><td class="k">Unit updates/s</td><td>How often each moving contact reports. ArmaTAK is about 1 a second. Set from the script's <code>rate</code> when you pick it.</td></tr>
+<tr><td class="k">Check script</td><td>Reads the script and lists any errors and warnings, with line numbers, in the log.</td></tr>
+<tr><td class="k">Stress</td><td>Adds this many extra moving contacts (TABTEST-STRESS-0001…), each reporting this many times a second, mixed friendly, hostile, neutral, unknown, vehicles and aircraft within 4 km. They are deleted when you Stop.</td></tr>
+<tr><td class="k">Start / Stop</td><td>Start plays the script; settings are locked while it runs. Stop stops sending (markers stay on TABTAK until they go stale or you delete them).</td></tr>
+<tr><td class="k">Delete all from map</td><td>Sends a delete (<code>t-x-d-d</code>) for every contact, marker and drawing the last run sent.</td></tr>
+<tr><td class="k">Status line</td><td>Loop number, time in the loop, messages sent and messages per second, and send errors if any.</td></tr>
+<tr><td class="k">Log every message / Show XML</td><td>Adds each message sent (port and what) to the log, and its XML.</td></tr>
+<tr><td class="k">Clear log / Save log...</td><td>Empties the log or saves it to a text file. Select lines and press Ctrl+C to copy them.</td></tr>
+</table>
+<p>Your settings are saved in <code>%LOCALAPPDATA%\TABTEST\tabtest.ini</code>.</p>
+
+<h3>Stress mode</h3>
+<figure class="small"><img src="{{SHOTS}}/stress.png"><figcaption>300 extra units at 5 updates a second each: about 1,500 messages a second. TABTAK held all 300 in the release check.</figcaption></figure>
+
+<h3>Logging every message</h3>
+<figure class="small"><img src="{{SHOTS}}/verbose.png"><figcaption>Log every message with Show XML on: the port, what was sent and the full CoT.</figcaption></figure>
+
+<h3>Script errors</h3>
+<figure class="small"><img src="{{SHOTS}}/errors.png"><figcaption>A script with mistakes: the summary turns red and Start refuses, naming each line.</figcaption></figure>
+
+<h2 class="pb">Built-in scenarios</h2>
+<table>
+<tr><th>Scenario</th><th>What it tests</th></tr>
+<tr><td class="k">Salkhad patrol</td><td>Everything together over 3 minutes: own position and four team members walking east, a vehicle, a helicopter and a UAV orbiting, an AO rectangle, a phase line, an objective ellipse, an RV, enemy contacts that appear, move and are deleted, a polygon, a CASEVAC marker and one chat line. Markers and drawings are deleted at the end of each loop.</td></tr>
+<tr><td class="k">Markers and drawings</td><td>Each marker type and affiliation (spot, friendly, hostile, neutral, unknown, hostile armour and infantry), ellipse, circle, rectangle, line and closed shape in different colours; three markers move; then everything is deleted one item every 3 s.</td></tr>
+<tr><td class="k">Air ops</td><td>Helicopters, a jet at 180 m/s, two UAVs and a two-vehicle convoy; an enemy helicopter that appears at 60 s and stops at 200 s. Viper 1 (the jet) lases a ZU-23 from 20 to 45 s and the moving enemy helicopter from 70 to 130 s; Greyhawk 1 (UAV) lases a fixed point from 30 s, then a T-72 from 90 to 150 s. The spots arrive as SPIs; TABTAK 0.8.4 draws each as a white dot labelled "Viper 1 (A-164).DP1". Try 4 updates a second.</td></tr>
+<tr><td class="k">Stale and dropouts</td><td>A unit that goes quiet at 20 s (TABTAK fades it after 60 s and removes it at its 90 s stale), own position stopping at 40 s (expect NO GPS) and coming back at 70 s, and a marker that expires on its own at 45 s.</td></tr>
+<tr><td class="k">Basic</td><td>Own position and one team member walking a square.</td></tr>
+</table>
+
+<figure class="small"><img src="{{SHOTS}}/tabtak-spi.png"><figcaption>Air ops in TABTAK 0.8.4 at about 75 s: Viper 1's laser spot (SPI) rides on the enemy helicopter ("Viper 1 (A-164).DP1") and Greyhawk 1's spot sits on its fixed point. TABTAK draws SPIs as plain white dots with their label; it doesn't draw a line to the aircraft.</figcaption></figure>
+
+<h2>Writing your own scenario</h2>
+<p>Pick a built-in, click <b>Save copy...</b>, then <b>Edit</b>. Change it in Notepad, save, and click <b>Reload</b>
+(or <b>Check script</b>). One instruction per line. <code>#</code> starts a comment. <code>##</code> lines are the
+description shown in the window.</p>
+<p><b>Positions</b> are <code>lat,lon</code> (for example <code>32.4917,36.7111</code>) or <code>@east,north</code> in metres
+from the origin (<code>@300,-150</code> is 300 m east and 150 m south). No spaces inside a position.</p>
+<pre>{{EXAMPLE}}</pre>
+
+<h3>Settings lines</h3>
+<table>
+<tr><th>Line</th><th>Meaning (default)</th></tr>
+<tr><td class="k">name</td><td>Name in the list.</td></tr>
+<tr><td class="k">origin lat lon</td><td>Centre for <code>@</code> positions (Salkhad, 32.4917 36.7111).</td></tr>
+<tr><td class="k">length</td><td>Seconds per loop (120).</td></tr>
+<tr><td class="k">stale / markerstale</td><td>How long unit reports (30 s) and markers and drawings (600 s) stay on TABTAK without an update.</td></tr>
+<tr><td class="k">refresh</td><td>Re-send markers and drawings every N seconds, so a TABTAK started late still gets them (15). 0 = never.</td></tr>
+<tr><td class="k">clear</td><td><code>yes</code>: delete all markers and drawings at the end of each loop (yes).</td></tr>
+<tr><td class="k">rate</td><td>Unit updates per second shown in the window when you pick the script (1).</td></tr>
+<tr><td class="k">hae</td><td>Default height in metres (1300, about Salkhad's ground height).</td></tr>
+</table>
+
+<h3>Moving contacts: <code>self</code> and <code>unit</code></h3>
+<p><code>unit &lt;uid&gt; "callsign" &lt;CoT type&gt; [options] &lt;positions&gt;</code>. <code>self</code> is the same but is your own position and goes to the own-position port. Only one <code>self</code>.</p>
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td class="k">speed=</td><td>Metres per second along the route or orbit. 0 or none: stays at the first position.</td></tr>
+<tr><td class="k">route positions</td><td>Two or more positions make a route. The word <code>route</code> is optional.</td></tr>
+<tr><td class="k">mode=</td><td><code>pingpong</code> back and forth (default), <code>loop</code> jump back to the first point, <code>once</code> stop at the end.</td></tr>
+<tr><td class="k">radius=</td><td>Orbit (clockwise) around the first position at this radius. The word <code>orbit</code> is optional.</td></tr>
+<tr><td class="k">hae= (or alt=)</td><td>Height in metres.</td></tr>
+<tr><td class="k">group= role=</td><td>ATAK team colour (Cyan) and role (Team Member). Quote values with spaces: <code>role="Team Lead"</code>.</td></tr>
+<tr><td class="k">from= until=</td><td>Report only between these seconds of the loop. The unit starts its route at <code>from</code>.</td></tr>
+<tr><td class="k">active=</td><td>Several windows: <code>active=0-40;70-200</code>.</td></tr>
+<tr><td class="k">stale= remarks= port=</td><td>Stale for this unit; remarks text; port <code>gnss</code>, <code>cot</code> or a number.</td></tr>
+</table>
+<p>Common types: <code>a-f-G-U-C-I</code> infantry, <code>a-f-G-E-V-A-A</code> APC, <code>a-f-G-E-V-A-T</code> tank, <code>a-f-A-M-H</code> helicopter, <code>a-f-A-M-F</code> fixed wing, <code>a-f-A-M-F-Q</code> UAV. Change <code>f</code> to <code>h</code> (hostile), <code>n</code> (neutral) or <code>u</code> (unknown).</p>
+
+<h3>Timed steps: <code>at &lt;seconds&gt; &lt;action&gt;</code></h3>
+<table>
+<tr><th>Action</th><th>Form and what TABTAK gets</th></tr>
+<tr><td class="k">marker</td><td><code>marker &lt;uid&gt; "label" &lt;type&gt; &lt;position&gt; [color=] [remarks=] [stale=]</code>. Type <code>b-m-p-s-m</code> is a spot marker; <code>a-h-G</code> etc. are contacts.</td></tr>
+<tr><td class="k">move</td><td><code>move &lt;uid&gt; &lt;position&gt;</code>: re-sends that marker somewhere else.</td></tr>
+<tr><td class="k">delete</td><td><code>delete &lt;uid&gt;</code>: sends <code>t-x-d-d</code> for a marker, drawing or unit.</td></tr>
+<tr><td class="k">ellipse / circle</td><td><code>ellipse &lt;uid&gt; "label" &lt;centre&gt; major= minor= angle=</code> or <code>circle … radius=</code>: <code>u-d-c-e</code>.</td></tr>
+<tr><td class="k">rect</td><td><code>rect &lt;uid&gt; "label" &lt;corner&gt; &lt;opposite corner&gt;</code> (or 4 corners): <code>u-d-r</code>.</td></tr>
+<tr><td class="k">line</td><td><code>line &lt;uid&gt; "label" &lt;p1&gt; &lt;p2&gt; …</code>: <code>u-d-f</code>, open.</td></tr>
+<tr><td class="k">polygon</td><td><code>polygon &lt;uid&gt; "label" &lt;p1&gt; &lt;p2&gt; &lt;p3&gt; …</code>: <code>u-d-f</code>, closed for you.</td></tr>
+<tr><td class="k">chat</td><td><code>chat "sender" "message" [room=]</code>: GeoChat <code>b-t-f</code>. It shows in TABTAK's Chat (All Chat Rooms) from TABTAK v0.7.</td></tr>
+<tr><td class="k">raw</td><td><code>raw [port=] &lt;event …&gt;</code>: sends the rest of the line as it is. Fills in <code>{now}</code>, <code>{stale}</code> (now + 60 s), <code>{stale+N}</code>, <code>{lat}</code>, <code>{lon}</code> and <code>{@e,n}</code> (becomes <code>lat="…" lon="…"</code>).</td></tr>
+<tr><td class="k">log</td><td><code>log "text"</code>: writes a line in TABTEST's log only.</td></tr>
+<tr><td class="k">laser</td><td><code>laser &lt;unit uid&gt; &lt;position | marker uid | unit uid | off&gt;</code>: the unit's laser spot (SPI), sent with every update until <code>off</code>, as ArmaTAK sends it while an aircraft's laser designator is on: <code>b-m-p-s-p-i</code>, uid <code>&lt;unit uid&gt;.SPI1</code>, callsign <code>&lt;callsign&gt;.DP1</code>, linked to the unit, 7 s stale. A marker or unit target is followed as it moves. <code>off</code> sends no delete: the spot goes stale after 7 s, as in ArmaTAK.</td></tr>
+</table>
+<p><b>Colours:</b> <code>color=</code> and <code>fill=</code> take red, green, blue, yellow, cyan, magenta, white, black, orange, purple, brown, grey, or <code>#RRGGBB</code> / <code>#AARRGGBB</code> where AA is opacity (<code>40</code> ≈ 25%).</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>UIDs in the built-in scripts start with <code>TABTEST-</code>, so they never clash with real ArmaTAK contacts.</li>
+<li>When a loop ends, units jump back to their start, so TABTAK's trail draws one long line back. Use <i>Clear contacts</i> in TABTAK, or set <code>mode=loop</code> routes that end where they start.</li>
+<li>Sending to another PC: TABTAK's firewall must allow UDP 4349 and 4242 in.</li>
+<li>Windows may report "connection reset" when nothing is listening on the local port; TABTEST counts these as send errors and keeps going.</li>
+</ul>
+</body></html>

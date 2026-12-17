@@ -1,0 +1,8 @@
+## The smallest useful test: your own position and one team member walking a square.
+
+name     Basic
+origin   32.4917 36.7111
+length   60
+
+self  TABTEST-ME   "Alpha 1-1"      a-f-G-U-C-I  speed=2 route @0,0 @100,0
+unit  TABTEST-A12  "Alpha 1-2"  a-f-G-U-C-I  speed=3 route @50,50 @150,50 @150,-50 @50,-50 @50,50 mode=loop

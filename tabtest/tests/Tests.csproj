@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>TabTest</RootNamespace>
+    <!-- TABTAK's own parser and track store, read-only, from its released source (path set by the release check). -->
+    <TabTakSrc Condition="'$(TabTakSrc)' == ''">../../src</TabTakSrc>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="UiCheck/**" />
+    <Compile Include="../src/Scenario.cs;../src/CotBuild.cs;../src/Player.cs;../src/Library.cs" />
+    <EmbeddedResource Include="../src/Scenarios/*.txt" LogicalName="TabTest.Scenarios.%(Filename)%(Extension)" />
+    <Compile Include="$(TabTakSrc)/Geo.cs;$(TabTakSrc)/Cot.cs;$(TabTakSrc)/Network.cs;$(TabTakSrc)/Emergency.cs;$(TabTakSrc)/Medevac.cs;$(TabTakSrc)/Outbound.cs;$(TabTakSrc)/NineLine.cs;$(TabTakSrc)/Magnetic.cs;$(TabTakSrc)/Geoid.cs;$(TabTakSrc)/Settings.cs;$(TabTakSrc)/BugReport.cs;$(TabTakSrc)/AppLog.cs" />
+    <!-- NineLine.cs (TABTAK 0.9.15+) needs Geoid, Magnetic and Settings plus their data files, the same list as TABTAK's own tests. -->
+    <EmbeddedResource Include="$(TabTakSrc)/Resources/geoid.bin" LogicalName="ArmaTakMap.geoid.bin" />
+    <EmbeddedResource Include="$(TabTakSrc)/Resources/wmm/WMM*.COF" LogicalName="ArmaTakMap.wmm.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

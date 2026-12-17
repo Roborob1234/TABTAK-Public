@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>TABTAK Plugin SDK guide</title>
+<style>
+body { font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; color: #1d2329; line-height: 1.45; }
+h1 { font-size: 26pt; margin: 0 0 4px; color: #102030; }
+h2 { font-size: 15pt; margin: 22px 0 8px; padding-bottom: 3px; border-bottom: 2px solid #d9a400; color: #102030; page-break-after: avoid; }
+h3 { font-size: 12pt; margin: 16px 0 6px; color: #23384d; page-break-after: avoid; }
+p { margin: 6px 0; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 9pt; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
+pre { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #f4f6f8; border: 1px solid #dde2e6; border-left: 4px solid #d9a400; padding: 8px 10px; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt; page-break-inside: auto; }
+th, td { border: 1px solid #ccd3d9; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #102030; color: #fff; }
+tr { page-break-inside: avoid; }
+.cover { display: flex; gap: 18px; align-items: center; margin-bottom: 10px; }
+.cover img { width: 84px; }
+.sub { color: #556; font-size: 11pt; }
+.two { display: flex; gap: 16px; align-items: flex-start; page-break-inside: avoid; }
+.two > .fig { flex: 0 0 38%; }
+.two > div:last-child { flex: 1; }
+.fig img { width: 100%; border: 1px solid #889; }
+.note { background: #fff7dd; border: 1px solid #e6c766; padding: 6px 10px; border-radius: 4px; margin: 8px 0; }
+.diagram { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 12px 0; font-size: 9.5pt; }
+.box { border: 2px solid #102030; border-radius: 6px; padding: 8px 12px; text-align: center; background: #f4f6f8; }
+.arrow { color: #d9a400; font-weight: bold; font-size: 11pt; text-align: center; }
+.appendix h1 { font-size: 18pt; page-break-before: always; }
+.appendix h2 { font-size: 13pt; }
+</style></head><body>
+
+<div class="cover"><img src="{{ICON}}"><div><h1>TABTAK Plugin SDK</h1>
+<div class="sub">Guide for SDK {{SDKVERSION}} · plugin API 1 · TABTAK {{TABTAK}} and later · {{DATE}}</div></div></div>
+
+<p>TABTAK plugins add to TABTAK's screen the way ATAK plugins add to ATAK: tiles in the ≡ menu, pages in the side panel, things drawn on the map, entries in the right-click menu and buttons on a marker's details page. You don't need TABTAK's source code to write one. This SDK is free under the MIT licence: use it, change it and share your plugins however you like. TABTAK itself stays closed.</p>
+
+<h2>1. How a plugin works</h2>
+<div class="diagram">
+<div class="box"><b>Your plugin</b><br>a program: .exe, .py, .cmd<br>(C#, Python, anything)</div>
+<div class="arrow">JSON lines over a private<br>local connection (127.0.0.1)<br>⇄</div>
+<div class="box"><b>TABTAK</b><br>draws the tiles, pages, layers<br>and menus your plugin asks for</div>
+<div class="arrow">⇄</div>
+<div class="box"><b>ArmaTAK / TAK Server</b><br>only through TABTAK,<br>only with permission</div>
+</div>
+<p>A plugin is a separate program. TABTAK starts it hidden when TABTAK opens (if the player turned the plugin on), gives it a one-time key, and the plugin connects back. From then on the plugin sends requests (<i>add this tile, show this page, draw these circles</i>) and TABTAK sends events (<i>the tile was tapped, this button was pressed, your position moved</i>).</p>
+<p>The plugin never draws its own windows. TABTAK draws everything, in TABTAK's own style, inside its one map window. That is why plugins work on the Rabbit Field Tablet, which can't show other windows, and why a crashed plugin can't take TABTAK down with it.</p>
+
+<h3>What a plugin can add</h3>
+<table>
+<tr><th>Addition</th><th>Looks like</th><th>Request</th></tr>
+<tr><td>Menu tile</td><td>a tile in the ≡ menu, with a TABTAK glyph or your own PNG</td><td><code>tile.add</code></td></tr>
+<tr><td>Page</td><td>a side-panel page with headings, text, buttons, tick boxes, text boxes, keypads, tables and a radio-style display</td><td><code>page.set</code>, <code>page.open</code></td></tr>
+<tr><td>Map layer</td><td>points (2525C symbols, glyphs or your PNGs), lines, areas, circles and text, drawn over the map and under TABTAK's own markers</td><td><code>layer.set</code>, <code>layer.update</code></td></tr>
+<tr><td>Right-click entry</td><td>an entry in the map's right-click menu, on a contact, on an empty spot, or both</td><td><code>context.add</code></td></tr>
+<tr><td>Details button</td><td>a button on a marker's details page, for chosen CoT types</td><td><code>details.add</code></td></tr>
+<tr><td>Banner</td><td>a message across the top of the map</td><td><code>banner</code></td></tr>
+</table>
+<p>With the player's permission it can also see your position, see everything on the map, read and send chat, send markers to ArmaTAK and the TAK Server, and move the map.</p>
+
+<h2>2. The plugin folder</h2>
+<p>Each plugin is one folder under <code>Plugins</code> beside <code>TABTAK.exe</code> (usually <code>C:\TABTAK\Plugins\&lt;your plugin&gt;</code>). The folder holds your program and a <code>plugin.json</code>:</p>
+<pre><code>{
+  "id": "range-rings",
+  "name": "Range rings",
+  "version": "1.0.0",
+  "author": "C SQN 075",
+  "description": "Draws range rings around you or any point.",
+  "run": "RangeRings.exe",
+  "api": 1,
+  "permissions": ["position", "cot.send"]
+}</code></pre>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>2 to 64 characters: lower-case letters, digits, <code>. _ -</code>. Unique; TABTAK keeps your data folder and the player's approval under it.</td></tr>
+<tr><td><code>name</code>, <code>version</code>, <code>author</code>, <code>description</code></td><td>Shown on the plugin's page in TABTAK.</td></tr>
+<tr><td><code>run</code></td><td>The file to start, inside the folder: <code>.exe</code>, <code>.cmd</code>, <code>.bat</code>, <code>.py</code> or <code>.pyw</code>. Python runs with <code>py -3</code> (the Windows Python launcher) unless the player sets <code>PluginPython=</code>.</td></tr>
+<tr><td><code>args</code></td><td>Optional command-line text for the program.</td></tr>
+<tr><td><code>api</code></td><td>Always 1 for now.</td></tr>
+<tr><td><code>permissions</code></td><td>What your plugin needs, from the table below. Ask only for what you use: players see the list before they turn it on.</td></tr>
+</table>
+<table>
+<tr><th>Permission</th><th>The player sees</th><th>Lets your plugin</th></tr>
+<tr><td><code>position</code></td><td>See your position and callsign</td><td>get <code>self</code> events (where the player is) and their uid</td></tr>
+<tr><td><code>contacts</code></td><td>See everything on the map</td><td>subscribe to <code>contact</code> events for every unit, marker and shape</td></tr>
+<tr><td><code>chat.read</code></td><td>Read your chat</td><td>get incoming chat messages</td></tr>
+<tr><td><code>chat.send</code></td><td>Send chat as you</td><td>send chat messages</td></tr>
+<tr><td><code>cot.send</code></td><td>Put markers on the map and send them to everyone</td><td>send markers or CoT through TABTAK to ArmaTAK and the TAK Server</td></tr>
+<tr><td><code>map</code></td><td>Move the map</td><td>pan and zoom the player's map</td></tr>
+</table>
+
+<h2>3. Trust: what players see</h2>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/plugin-info-crop.png"></div>
+<div>
+<p>Players manage plugins in <b>Settings &gt; Plugins</b>. Every plugin starts <b>off</b>. Its page shows your name, version, description and the permissions in plain words, and a <b>Turn on</b> button.</p>
+<p>Turning a plugin on approves its files exactly as they are: TABTAK keeps a SHA-256 fingerprint of every file in the folder. If any file changes (an update, or anything else touching it), the plugin is off again and its page offers <b>Turn on again (files changed)</b>. So when you ship an update, players approve it once more.</p>
+<p>A unit can go further: with <code>PluginsApprovedOnly=true</code> in settings.ini, only plugins whose fingerprints are in <code>plugins-approved.txt</code> beside TABTAK.exe can be turned on. The fingerprint is shown at the bottom of the plugin's page.</p>
+</div></div>
+<p>What TABTAK enforces, whatever a plugin asks:</p>
+<ul>
+<li>A plugin never gets TABTAK's TAK Server login, certificates or settings: they are not in its environment, its messages or its folder.</li>
+<li>Requests without the matching permission are refused, with the reason in the plugin's recent messages.</li>
+<li>A plugin can't send as the player's own position, can't overwrite a marker it didn't send, can't delete what it didn't send, and can't send ArmaTAK control messages (<code>y-</code>), chat CoT (<code>b-t-f</code>) or TAK Server tasking (<code>t-x-</code>).</li>
+<li>Only the program TABTAK started, holding that start's one-time key, can connect.</li>
+<li>Limits keep a faulty plugin from slowing TABTAK: 400 messages a second, 1 MB a message, and caps on tiles, pages, layers and items.</li>
+</ul>
+<div class="note"><b>Be honest with players.</b> A plugin is still a program running on their PC with their Windows account: it can do anything a program can do outside TABTAK. The approval step tells players what you ask TABTAK for, not what your program does elsewhere. Publish your source if you can, and keep plugins small.</div>
+
+<h2>4. Your first plugin in Python</h2>
+<p>You need Python 3.8 or later from python.org (it installs the <code>py</code> launcher). No other packages.</p>
+<ol>
+<li>Make a folder <code>C:\TABTAK\Plugins\hello</code>.</li>
+<li>Copy <code>python\tabtak_plugin.py</code> from the SDK into it.</li>
+<li>Add <code>plugin.json</code>:
+<pre><code>{"id": "hello", "name": "Hello", "version": "1.0", "run": "main.py", "api": 1, "permissions": ["position"]}</code></pre></li>
+<li>Add <code>main.py</code>:
+<pre><code>import tabtak_plugin as tak
+
+p = tak.connect()                                  # reads TABTAK_PLUGIN_PORT/KEY and says hello
+p.add_tile("hello", "Hello", glyph="locate")
+
+def show():
+    me = p.self_pos                                  # last "self" event, or None
+    where = "%.5f, %.5f" % (me["lat"], me["lon"]) if me else "not known yet"
+    p.set_page("main", "Hello", tak.Page()
+        .heading("Hello, " + p.callsign)
+        .text("You are at " + where)
+        .button("mark", "Draw a circle here", accent=True))
+
+@p.on("tile")
+def tile(msg):
+    show(); p.open_page("main")
+
+@p.on("click")
+def click(msg):
+    me = p.self_pos
+    if msg["id"] == "mark" and me:
+        p.set_layer("hello", "Hello", [tak.circle("c", me["lat"], me["lon"], 200, color="#40c0ff")])
+        p.banner("Drew a 200 m circle around you.")
+
+p.run()                                            # handles events until TABTAK says shutdown</code></pre></li>
+<li>In TABTAK: <b>Settings &gt; Plugins &gt; Reload plugins</b>, tap <b>○ Hello</b>, then <b>Turn on</b>. Open the ≡ menu: your <b>Hello</b> tile is there.</li>
+</ol>
+<p>While you work on it, add <code>PluginDevMode=true</code> to <code>settings.ini</code> so the plugin stays on when you save your files, and use <b>Restart</b> on its page to run the new code. Anything your program prints, and every refused request, shows under <b>Recent messages</b> on its page.</p>
+
+<h2>5. Your first plugin in C#</h2>
+<p>Reference <code>csharp\TABTAK.PluginSdk.dll</code> (.NET Standard 2.0: works from .NET Framework 4.6.1 and .NET 6 or later). Build a console app as a Windows exe (<code>&lt;OutputType&gt;WinExe&lt;/OutputType&gt;</code> so no console window flashes) and copy the exe, the dll and <code>plugin.json</code> into the plugin folder.</p>
+<pre><code>using Tabtak.PluginSdk;
+
+static class Program
+{
+    static void Main()
+    {
+        using (var tak = Plugin.Connect())
+        {
+            tak.AddTile("hello", "Hello", glyph: "locate");
+            tak.TileTapped += id =&gt;
+            {
+                tak.SetPage("main", "Hello", new Page()
+                    .Heading("Hello, " + tak.PlayerCallsign)
+                    .Button("mark", "Draw a circle here", accent: true));
+                tak.OpenPage("main");
+            };
+            tak.Clicked += (page, id) =&gt;
+            {
+                if (id == "mark" &amp;&amp; tak.Self != null)
+                {
+                    tak.SetLayer("hello", "Hello", new[] { MapItem.Circle("c", tak.Self.Lat, tak.Self.Lon, 200, "#40c0ff") });
+                    tak.Banner("Drew a 200 m circle around you.");
+                }
+            };
+            tak.Run();   // events arrive on this thread, one at a time
+        }
+    }
+}</code></pre>
+<p>The example <code>examples\range-rings-cs</code> has a ready project file (<code>dotnet build -c Release</code>) that copies everything a plugin folder needs into its output.</p>
+
+<h2>6. The parts in more detail</h2>
+<h3>Pages</h3>
+<p>Build a page from items and send it with <code>set_page</code> / <code>SetPage</code>. Sending it again with the same name replaces it; if it is open, TABTAK redraws it at once, which is how you update numbers on a page. Items:</p>
+<table>
+<tr><th>Item</th><th>Python / C#</th><th>Event when used</th></tr>
+<tr><td>Heading</td><td><code>heading(text)</code> / <code>Heading</code></td><td></td></tr>
+<tr><td>Text</td><td><code>text(text, color, size)</code> / <code>Text</code></td><td></td></tr>
+<tr><td>Button</td><td><code>button(id, text, accent, half)</code> / <code>Button</code>; two <i>half</i> buttons share a row</td><td><code>click</code> (page, id)</td></tr>
+<tr><td>Tick box</td><td><code>check(id, text, value)</code> / <code>Check</code></td><td><code>check</code> (page, id, value)</td></tr>
+<tr><td>Text box</td><td><code>field(id, value, label, numeric, password)</code> / <code>Field</code></td><td><code>field</code> (page, id, value, enter)</td></tr>
+<tr><td>Keypad</td><td><code>keys(columns, keys)</code> / <code>Keys</code></td><td><code>click</code> (page, id)</td></tr>
+<tr><td>Table</td><td><code>table(id, columns, rows, weights, empty)</code> / <code>Table</code>; rows with an id can be tapped</td><td><code>row</code> (page, id, row)</td></tr>
+<tr><td>Display</td><td><code>display(lines, transmitting)</code> / <code>Display</code>: a radio-style screen, like the Harris panel</td><td></td></tr>
+</table>
+<p>Text boxes work with TABTAK's own keyboard handling, including the tablet keyboard.</p>
+
+<h3>Map layers</h3>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/plugin-page-crop.png"></div>
+<div>
+<p>A layer is a named set of items your plugin draws. <code>set_layer</code> replaces the layer; <code>update_layer</code> adds or replaces items by id and removes ids you list, which is cheaper for things that move. Item kinds:</p>
+<ul>
+<li><b>point</b>: a 2525C symbol (<code>sidc</code>), a PNG from your folder (<code>icon</code>) or a TABTAK glyph (<code>glyph</code>), with a label. Tapping one sends an <code>item</code> event.</li>
+<li><b>line</b> and <b>area</b>: a list of points, with colour, fill, width and dashes.</li>
+<li><b>circle</b>: a centre and a radius in metres.</li>
+<li><b>text</b>: a label on the map.</li>
+</ul>
+<p>Colours are <code>#rrggbb</code> or <code>#aarrggbb</code>. Layers are only on the player's screen; to share something with others, send it as a marker (below).</p>
+</div></div>
+
+<h3>Right-click entries and details buttons</h3>
+<div class="two">
+<div class="fig"><img src="{{SHOTS}}/plugin-context-crop.png"></div>
+<div>
+<p><code>add_context_entry(id, label, target)</code> adds an entry to the map's right-click menu: on a contact (<code>"contact"</code>), on an empty spot (<code>"map"</code>) or both (<code>"any"</code>). <code>types</code> limits it to CoT types starting with that text, such as <code>"a-h"</code> for hostiles. Choosing it sends a <code>context</code> event with the spot's lat and lon, and the contact's uid and callsign.</p>
+<p><code>add_details_button(id, label, types)</code> adds a button to a marker's details page; a tap sends a <code>details</code> event with the marker's uid, position and callsign.</p>
+</div></div>
+
+<h3>Position, contacts and chat</h3>
+<p>With <code>position</code>, a <code>self</code> event arrives whenever the player moves (at most once a second). With <code>contacts</code>, call <code>subscribe_contacts(types)</code> and you get a <code>contact</code> event for everything on the map (optionally only some CoT types) whenever it changes, and <code>contact.removed</code> when it goes. With <code>chat.read</code> incoming chat arrives as <code>chat</code> events. A <code>view</code> event says where the map is looking.</p>
+
+<h3>Markers and chat out</h3>
+<p>With <code>cot.send</code>, <code>send_marker(lat, lon, callsign, type, remarks, color)</code> puts a marker on the player's map and sends it to ArmaTAK (and to the TAK Server when TABTAK is connected to one), like a marker the player placed. It comes back with a <code>sent</code> event carrying its uid; <code>delete_sent(uid)</code> removes it. For full control, <code>send_cot(xml)</code> sends your own CoT event, under the same rules. With <code>chat.send</code>, <code>send_chat(text, to)</code> / <code>SendChat</code> sends a chat message as the player.</p>
+
+<h3>Keeping data</h3>
+<p>Keep your files in the folder named by <code>TABTAK_PLUGIN_DATA</code> (<code>p.data_dir</code> in Python, <code>tak.DataDir</code> in C#), not in the plugin folder: anything written to the plugin folder changes its fingerprint and turns the plugin off.</p>
+
+<h2>7. The example: Range rings</h2>
+<p>The SDK ships one example in both languages, <code>examples\range-rings-cs</code> and <code>examples\range-rings-py</code>. It uses almost every part of the API, so it is a good place to copy from:</p>
+<ul>
+<li>a <b>Range rings</b> tile, opening its page;</li>
+<li>a page with two text boxes (spacing, count), a tick box (labels) and the buttons <b>Rings on me</b>, <b>Clear</b> and <b>Share centre as marker</b>;</li>
+<li>a <b>rings</b> layer of circles and labels;</li>
+<li><b>Range rings here</b> on an empty spot and <b>Range rings on this</b> on a contact (right-click), plus a details button on hostiles;</li>
+<li>banners, and a shared marker with <code>cot.send</code>.</li>
+</ul>
+<p>TABTAK's release check runs the Python example on every TABTAK release, so it always works with the current TABTAK.</p>
+
+<h2>8. Shipping your plugin</h2>
+<ul>
+<li>Zip the plugin folder. Players unzip it into <code>Plugins</code>, press <b>Reload plugins</b> and turn it on.</li>
+<li>Tell players what it does and which permissions it asks for, and why.</li>
+<li>If a unit uses an approved list, give them the fingerprint from your plugin's page in TABTAK (it is the same on every PC for the same files).</li>
+<li>For a Python plugin, players need Python 3.8+ installed. For no dependencies at all, ship an .exe (C#, or Python built with a bundler).</li>
+<li>Don't write into your own plugin folder while running (see Keeping data).</li>
+<li>Plugins are yours: the SDK's MIT licence asks only that you keep its copyright notice with copies of the SDK files you ship (such as <code>tabtak_plugin.py</code> or the dll).</li>
+</ul>
+
+<h2>9. Problems</h2>
+<table>
+<tr><th>You see</th><th>Try</th></tr>
+<tr><td>"Can't be used: …" on the plugin's page</td><td><code>plugin.json</code> has a mistake; the page says which field.</td></tr>
+<tr><td>"Off: its files changed since you turned it on"</td><td>Turn it on again, or set <code>PluginDevMode=true</code> while developing.</td></tr>
+<tr><td>"Not on the unit's approved list"</td><td>Ask whoever runs the unit's <code>plugins-approved.txt</code> to add its fingerprint.</td></tr>
+<tr><td>"Stopped: the plugin closed (exit code N)"</td><td>Your program ended or crashed. Its output is under Recent messages. Python: is <code>py -3</code> installed?</td></tr>
+<tr><td>"refused &lt;request&gt;: …" in Recent messages</td><td>A request was refused; the text says why (often a missing permission).</td></tr>
+<tr><td>Nothing happens on Turn on</td><td>Check the program starts on its own from a command prompt in the plugin folder (it should stop with "Not started by TABTAK", which means it runs).</td></tr>
+</table>
+
+<div class="appendix">{{PROTOCOL}}</div>
+</body></html>

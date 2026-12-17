@@ -1,0 +1,39 @@
+## A section patrols east out of Salkhad: own position, four team members, a vehicle,
+## a helicopter, a UAV, enemy contacts that appear, move and are deleted, and drawings.
+## Loops every 3 minutes. Copy this file to make your own (see the guide).
+
+name     Salkhad patrol
+origin   32.4917 36.7111     # Salkhad town centre. @east,north below are metres from here.
+length   180                 # seconds per loop
+stale    30                  # unit reports go stale after 30 s
+refresh  15                  # re-send markers and drawings every 15 s
+clear    yes                 # delete all markers and drawings when the loop ends
+rate     1                   # unit updates per second (the window can change it)
+
+# --- Moving contacts: sent every update. "self" goes to the own-position (GNSS) port.
+self  TABTEST-ME   "Alpha 1-1"      a-f-G-U-C-I  group=Cyan speed=1.6 route @0,0 @350,40 @700,120 @1000,300
+unit  TABTEST-A12  "Alpha 1-2"  a-f-G-U-C-I  group=Cyan speed=1.6 route @-20,30 @330,70 @680,150 @980,330
+unit  TABTEST-A13  "Alpha 1-3"  a-f-G-U-C-I  group=Cyan speed=1.6 route @-40,-25 @310,15 @660,95 @960,270
+unit  TABTEST-A14  "Alpha 1-4"  a-f-G-U-C-I  group=Cyan role="Team Lead" speed=1.6 route @20,-40 @370,0 @720,80 @1020,260
+unit  TABTEST-A15  "Alpha 1-5"  a-f-G-U-C-I  group=Cyan role=Medic speed=1.6 route @-60,10 @290,50 @640,130 @940,310
+unit  TABTEST-V1   "Bravo 1 (AMV-7)"  a-f-G-E-V-A-A  group=Blue speed=8 route @-600,-400 @200,-350 @900,-100 @1400,300 mode=pingpong
+unit  TABTEST-H1   "Hawk 1 (MH-9)"    a-f-A-M-H      group=Blue speed=45 hae=1500 radius=1800 orbit @300,200
+unit  TABTEST-UAV1 "Darter 1"         a-f-A-M-F-Q    group=Blue speed=18 hae=1700 radius=600  orbit @1400,500
+
+# --- Timeline (seconds into each loop)
+at 0    log      "Phase 1: patrol leaves Salkhad"
+at 2    rect     TABTEST-AO   "AO Salkhad"   @-1200,-1500 @2500,1500 color=green
+at 2    line     TABTEST-PL1  "PL Iron"      @1200,-1200 @1250,0 @1200,1200 color=blue
+at 3    ellipse  TABTEST-OBJ  "OBJ Gold"     @1700,450 major=350 minor=220 angle=60 color=red fill=#40FF0000
+at 4    marker   TABTEST-RV   "RV Bronze"    b-m-p-s-m  @600,-300 color=yellow
+at 20   marker   TABTEST-EN1  "Enemy MG"     a-h-G      @1600,500 remarks="2x PKM, dug in"
+at 25   chat     "Alpha 1-4"  "Contact, enemy MG at OBJ Gold"
+at 40   marker   TABTEST-EN2  "Enemy BMP"    a-h-G-E-V-A-I @2200,-300
+at 60   move     TABTEST-EN2  @1900,-150
+at 80   move     TABTEST-EN2  @1700,0
+at 90   polygon  TABTEST-SBF  "SBF 1"        @900,450 @1100,450 @1100,600 @900,600 color=#FF00FFFF
+at 100  log      "Phase 2: EN2 destroyed, MG suppressed"
+at 100  delete   TABTEST-EN2
+at 120  marker   TABTEST-CAS  "CASEVAC LZ"   b-m-p-s-m  @700,-150 color=orange
+at 150  delete   TABTEST-EN1
+at 160  log      "Phase 3: consolidate on OBJ Gold"

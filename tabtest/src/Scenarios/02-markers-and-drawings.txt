@@ -1,0 +1,41 @@
+## Every marker and drawing type TABTAK draws, one after another, each moved, then deleted.
+## Good for checking symbols, colours, labels and that deletes work. Nothing moves on its own.
+
+name     Markers and drawings
+origin   32.4917 36.7111
+length   120
+refresh  10
+clear    yes
+
+self  TABTEST-ME  "Alpha 1-1"  a-f-G-U-C-I  @0,0
+
+at 1   marker   TABTEST-M1   "Spot (b-m-p-s-m)"     b-m-p-s-m      @-600,400  color=yellow
+at 2   marker   TABTEST-M2   "Friendly (a-f-G)"     a-f-G          @-300,400
+at 3   marker   TABTEST-M3   "Hostile (a-h-G)"      a-h-G          @0,400
+at 4   marker   TABTEST-M4   "Neutral (a-n-G)"      a-n-G          @300,400
+at 5   marker   TABTEST-M5   "Unknown (a-u-G)"      a-u-G          @600,400
+at 6   marker   TABTEST-M6   "Hostile armour"       a-h-G-E-V-A-T  @0,700
+at 7   marker   TABTEST-M7   "Hostile infantry"     a-h-G-U-C-I    @300,700
+at 10  ellipse  TABTEST-E1   "Ellipse 400x200 @45"  @-500,-300 major=400 minor=200 angle=45 color=red fill=#40FF0000
+at 12  ellipse  TABTEST-E2   "Circle r=150"         @0,-300 radius=150 color=blue
+at 14  rect     TABTEST-R1   "Rectangle"            @300,-150 @700,-450 color=green
+at 16  line     TABTEST-L1   "Line (u-d-f)"         @-800,-700 @-300,-600 @200,-750 @700,-650 color=magenta
+at 18  polygon  TABTEST-P1   "Closed shape (u-d-f)" @-200,-1000 @200,-1000 @300,-1200 @-300,-1200 color=cyan fill=#4000FFFF
+at 30  log      "Moving the point markers"
+at 30  move     TABTEST-M1   @-600,200
+at 32  move     TABTEST-M3   @0,200
+at 34  move     TABTEST-M6   @0,1000
+at 60  log      "Deleting one item every 3 seconds"
+at 60  delete   TABTEST-M1
+at 63  delete   TABTEST-M2
+at 66  delete   TABTEST-M3
+at 69  delete   TABTEST-M4
+at 72  delete   TABTEST-M5
+at 75  delete   TABTEST-M6
+at 78  delete   TABTEST-M7
+at 81  delete   TABTEST-E1
+at 84  delete   TABTEST-E2
+at 87  delete   TABTEST-R1
+at 90  delete   TABTEST-L1
+at 93  delete   TABTEST-P1
+at 100 log      "Map should now be empty apart from you"

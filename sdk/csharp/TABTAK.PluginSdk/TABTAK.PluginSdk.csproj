@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- TABTAK Plugin SDK (MIT). Builds TABTAK.PluginSdk.dll for plugins written in C# (.NET Framework 4.6.2+ or .NET 6+). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>TABTAK.PluginSdk</AssemblyName>
+    <RootNamespace>Tabtak.PluginSdk</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>TABTAK Plugin SDK</Product>
+    <Copyright>MIT licence, see LICENSE</Copyright>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

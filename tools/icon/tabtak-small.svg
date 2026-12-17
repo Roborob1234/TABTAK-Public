@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+ <!-- 16-24 px variant of tabtak.svg: no wordmark, bigger ring and arrow. -->
+ <rect x="4" y="4" width="248" height="248" rx="44" fill="#141514"/>
+ <circle cx="128" cy="128" r="96" fill="none" stroke="#45d04a" stroke-width="22"/>
+ <path d="M128 52 L176 184 L128 156 L80 184 Z" fill="#ffffff" stroke="#141514" stroke-width="6" stroke-linejoin="round"/>
+</svg>

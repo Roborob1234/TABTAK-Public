@@ -1,0 +1,26 @@
+TABTAK icon pack from ATAK-CIV 1.0: GPL-3.0 (see COPYING). Source: github.com/deptofdefense/AndroidTacticalAssaultKit-CIV commit 889eee292c43
+
+What this is
+  3292 MIL-STD-2525C symbol images (PNG, 32x32) copied without modification from the ATAK-CIV source:
+    https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV
+    commit 889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc (2024-10-18)
+    folder atak/ATAK/app/src/main/assets/mil-std-2525c/
+  They are in the folder mil-std-2525c/ of this pack under their original file names.
+
+Licence
+  ATAK-CIV is distributed under the GNU General Public License version 3 (LICENSE.md in that repository, copied
+  here as COPYING). Its README says that works created by U.S. Federal employees as part of their jobs are in the
+  public domain in the United States, and are licensed under the GPL-3 where they are eligible for copyright.
+  This pack as a whole is distributed under the GPL-3. There is NO WARRANTY, to the extent permitted by law.
+
+Changes
+  None to the images. Added by the pack: iconset.xml (ATAK iconset header so ATAK-style apps can load the folder),
+  this NOTICE, README.txt and build.py (the script that made this pack, also GPL-3).
+
+Source
+  The PNG files are the source form of these images; this zip is the complete Corresponding Source of the pack.
+
+Relation to TABTAK
+  TABTAK (a separate program with its own terms) can load this pack at run time from its Iconsets folder. TABTAK
+  contains none of these images and no ATAK code, and works without the pack. The pack is not an official TAK
+  product and is not endorsed by the TAK Product Center or the U.S. Government.

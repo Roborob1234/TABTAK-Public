@@ -1,0 +1,10 @@
+{
+  "id": "range-rings-py",
+  "name": "Range rings (Python)",
+  "version": "1.0.0",
+  "author": "TABTAK Plugin SDK example",
+  "description": "Draws range rings around you, a contact or any spot on the map, and can share the centre as a marker. The example plugin of the TABTAK Plugin SDK, in Python.",
+  "run": "main.py",
+  "api": 1,
+  "permissions": ["position", "cot.send"]
+}

@@ -1,0 +1,7 @@
+<Project>
+  <!-- The repository uses SHA-256 git objects, which the SDK's source-link git reader cannot open. -->
+  <PropertyGroup>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+</Project>

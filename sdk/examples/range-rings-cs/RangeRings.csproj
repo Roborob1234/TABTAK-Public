@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- TABTAK Plugin SDK example (MIT). A windowless EXE: TABTAK starts it and draws everything it asks for. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>RangeRings</AssemblyName>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- In your own plugin, reference TABTAK.PluginSdk.dll from the SDK zip instead: <Reference Include="TABTAK.PluginSdk" HintPath="TABTAK.PluginSdk.dll" /> -->
+    <ProjectReference Include="../../csharp/TABTAK.PluginSdk/TABTAK.PluginSdk.csproj" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <None Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
